@@ -117,6 +117,7 @@ section[id],header[id]{scroll-margin-top:3.5rem}
 .compare .handle::after{content:"◀ ▶";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#16201d;font:600 .7rem/1 var(--mono);padding:.55rem .6rem;border-radius:99px;white-space:nowrap;letter-spacing:.1em}
 .compare input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
 .compare .tag{position:absolute;top:.8rem;font:500 .72rem/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;background:rgba(16,21,19,.78);color:#fff;padding:.45rem .6rem;pointer-events:none}
+.compare.aerial{aspect-ratio:1232/848}
 .compare .tag.l{left:.8rem}.compare .tag.r{right:.8rem}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45}
 
@@ -498,6 +499,16 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Compare today with the concept">
       </div>
       <figcaption>Left: photo of the site today. Right: a concept illustration, not an engineering design.</figcaption>
+    </figure>
+    <figure style="margin:2.5rem 0 0">
+      <div class="compare aerial" id="compare2">
+        <img src="quincy-beach-site/aerial-today.jpg" alt="Aerial view of the Quincy smelter site today, with dark slag fields along the Portage">
+        <img class="after" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the same site with two sand beaches, a park, paths and wildflowers where the slag is now">
+        <span class="tag l">Today</span><span class="tag r">Concept</span>
+        <div class="handle" aria-hidden="true"></div>
+        <input type="range" id="compare2-range" min="0" max="100" value="50" aria-label="Compare the site from above today with the concept">
+      </div>
+      <figcaption>From above. Left: aerial imagery of the site today. Right: a concept illustration of beaches, park and paths, not an engineering design.</figcaption>
     </figure>
   </div>
 </section>
@@ -1133,10 +1144,12 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 
 <script>
 (function(){
-  var box=document.getElementById('compare'), r=document.getElementById('compare-range');
-  if(!box||!r) return;
-  function set(){ box.style.setProperty('--pos', r.value + '%'); }
-  r.addEventListener('input', set); set();
+  ['compare','compare2'].forEach(function(id){
+    var box=document.getElementById(id), r=document.getElementById(id+'-range');
+    if(!box||!r) return;
+    function set(){ box.style.setProperty('--pos', r.value + '%'); }
+    r.addEventListener('input', set); set();
+  });
 })();
 (function(){
   var tiles=document.querySelectorAll('.tile');
