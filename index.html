@@ -121,6 +121,42 @@ section[id],header[id]{scroll-margin-top:3.5rem}
 .compare .tag.l{left:.8rem}.compare .tag.r{right:.8rem}
 figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45}
 
+/* community ideas */
+.ideas{margin-top:3.5rem}
+.idea-form{margin-top:1.4rem;max-width:68ch;display:grid;gap:.9rem}
+.if-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:560px){.if-row{grid-template-columns:1fr}}
+.if-f{display:grid;gap:.35rem;font:600 .85rem/1.3 var(--body)}
+.if-f em{font-style:normal;font-weight:400;color:var(--muted)}
+.if-f input,.if-f textarea{font:400 1rem/1.4 var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:2px;padding:.65rem .75rem;width:100%;box-sizing:border-box}
+.if-f textarea{resize:vertical;min-height:5.5rem}
+.if-f input:focus,.if-f textarea:focus{outline:2px solid var(--verdigris);outline-offset:1px}
+.if-foot{display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.if-btn{background:var(--verdigris);color:#fff;border:0;cursor:pointer}
+.if-btn[disabled]{opacity:.6;cursor:default}
+.if-msg{margin:0;font-size:.9rem;color:var(--muted)}
+.if-msg.ok{color:var(--verdigris);font-weight:600}.if-msg.err{color:var(--danger)}
+.idea-wall-head{display:flex;align-items:baseline;gap:.8rem;margin-top:2.2rem}
+.idea-wall-head h4{margin:0;font:800 1.15rem/1.2 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.idea-wall-head span{font:500 .78rem/1 var(--mono);color:var(--muted)}
+.idea-wall{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem}
+.idea-wall li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--copper);padding:.8rem .95rem;font-size:.95rem;line-height:1.45}
+.idea-wall li.new{border-left-color:var(--verdigris)}
+.idea-wall li small{display:block;margin-top:.45rem;font:500 .75rem/1 var(--mono);color:var(--muted)}
+.idea-wall li.idea-empty{border-left-color:var(--line);color:var(--muted)}
+/* three wins */
+.win{background:var(--surface);border-block:1px solid var(--line)}
+.win-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2.2rem}
+.win-card{border:1px solid var(--line);border-top:4px solid var(--c);padding:1.2rem 1.25rem 1.1rem;background:var(--bg)}
+.win-card.env{--c:#2f7fa8}.win-card.eco{--c:var(--copper)}.win-card.soc{--c:var(--verdigris)}
+.win-k{margin:0;font:600 .75rem/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--c)}
+.win-card h3{margin:.45rem 0 .6rem}
+.win-card ul{margin:0;padding-left:1.1rem}.win-card li{margin-bottom:.4rem}
+.econ{list-style:none;padding:0;margin:1.6rem 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.1rem 2.2rem}
+.econ li{display:grid;gap:.25rem;padding-top:.8rem;border-top:1px solid var(--line)}
+.econ b{font:800 1.2rem/1.2 var(--display);letter-spacing:.02em;text-transform:uppercase;color:var(--copper)}
+.econ span{line-height:1.5}
+
 /* element tiles */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.75rem;margin-top:2rem}
 .tile{background:var(--tile-bg);color:var(--tile-fg);padding:.8rem .85rem 1rem;display:flex;flex-direction:column;gap:.15rem;min-width:0}
@@ -468,7 +504,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="wrap">
       <p class="eyebrow">Houghton County, Michigan · Keweenaw Waterway</p>
       <h1>Quincy <span>Beach</span></h1>
-      <p>Millions of pounds of toxic copper slag have sat on the Portage waterfront since the Quincy smelter closed in 1971. It should be removed, sold for the copper it still holds, and replaced with a public beach and park for the benfit of the people that call this beautiful area home.</p>
+      <p>Millions of pounds of toxic copper slag have sat on the Portage waterfront since the Quincy smelter closed in 1971. It should be removed, sold for the copper it still holds, and replaced with a public beach and park for the benefit of the people that call this beautiful area home.</p>
       <div class="cta">
         <a class="btn btn-solid" href="#plan">See the plan</a>
         <a class="btn btn-ghost" href="#problem">Learn about slag</a>
@@ -479,7 +515,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 
 <div class="facts" role="list">
   <div class="fact" role="listitem"><b>~12 acres</b><span>of slag and barren waste fields beside the Quincy smelter ruins</span></div>
-  <div class="fact" role="listitem"><b>Upwards of 138,320,000 lb</b><span>Of mine refinery waste in piles, right on a protected waterway</span></div>
+  <div class="fact" role="listitem"><b>Upwards of 138,320,000 lb</b><span>of copper refinery waste in piles, right on a protected waterway</span></div>
   <div class="fact" role="listitem"><b>3–6%</b><span>copper still locked in the slag, plus lead and arsenic</span></div>
   <div class="fact" role="listitem"><b>Since 1971</b><span>when the smelter last closed. The slag has not moved since.</span></div>
 </div>
@@ -487,7 +523,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 <section id="vision">
   <div class="wrap">
     <div class="col stack">
-      <h2>Reimaginging the view of Houghton</h2>
+      <h2>Reimagining the view of Houghton</h2>
       <p class="lede">This is the Quincy site from the hill above US-41, looking across the Portage toward Houghton and Michigan Tech. Drag the slider to compare today with the beach we're proposing.</p>
     </div>
     <figure style="margin:0">
@@ -541,7 +577,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="col stack">
       <h2>What's sitting by the water</h2>
       <p class="lede">Slag is the waste left over from smelting metal. Keweenaw slag looks like sharp, black, glassy rock with streaks of green and red. It is mostly silica, but it also carries metals that are toxic to people, fish and plants.</p>
-      <p>During the areas peak copper production (the early 1900s) the Quincy Smelter was one of the best in the world yet was far less efficient and more envoirmentally reakless than today's methods. Meaning Quincy's slag still holds a lot of copper and is situatated on what could be prime waterfront land, which is both a envoirmental hazard and an generational opportunity.</p>
+      <p>During the area's peak copper production in the early 1900s, the Quincy smelter was one of the best in the world, yet it was far less efficient and far more environmentally reckless than today's methods. That means Quincy's slag still holds a lot of copper and sits on what could be prime waterfront land. It is both an environmental hazard and a generational opportunity.</p>
     </div>
 
     <figure class="pile" aria-label="A slag pile and a single slag rock">
@@ -562,29 +598,29 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="rock-cap" id="rock-cap" aria-live="polite">Scroll to break down one piece of slag</p>
       </div>
       <div class="steps-col">
-      <div class="step intro"><div class="step-card"><p class="step-k"><span>One piece of slag</span></p><h3>What's inside?</h3><p>Slag in other parts are the world are distintly different. Keep scrolling to see what this uniquely Keweenaw, man-made rock is made of, starting with the harmless parts.</p></div></div>
+      <div class="step intro"><div class="step-card"><p class="step-k"><span>One piece of slag</span></p><h3>What's inside?</h3><p>Slag from other parts of the world is distinctly different. Keep scrolling to see what this uniquely Keweenaw, man-made rock is made of, starting with the harmless parts.</p></div></div>
       <div class="step" data-i="0"><div class="step-card">
         <p class="step-k"><span class="step-sym">Si</span><span>Most of the rock</span><span class="step-tag">Mostly harmless</span></p>
         <h3>Silica</h3><p>The bulk of slag is silica, the same stuff glass is made of. It gives slag its sharp, glossy, glassy look, and on its own it is largely harmless to people, fish and plants.</p></div></div>
       <div class="step" data-i="1"><div class="step-card">
         <p class="step-k"><span class="step-sym">C</span><span>Trapped in the glass</span><span class="step-tag">Mostly harmless</span></p>
-        <h3>Carbon</h3><p>Carbon was introduced to the moltant copper in the form of stripped old growth logs as an antiquated metallurgical process called poling. Carobon caught inside the silica gives the slag its deep black color.</p></div></div>
+        <h3>Carbon</h3><p>Carbon was added to the molten copper as stripped old-growth logs, in an old refining step called poling. Carbon caught inside the silica gives the slag its deep black color.</p></div></div>
       <div class="step" data-i="2"><div class="step-card">
         <p class="step-k"><span class="step-sym">Fe</span><span>Rust-orange streaks</span><span class="step-tag">Mostly harmless</span></p>
-        <h3>Iron</h3><p>Iron oxidizes to orange rust, which explains the red streaks. Small amounts are part of a healthy diet, is typical cause of water tasting matalic and it is mostly viewed as nontoxic.</p></div></div>
+        <h3>Iron</h3><p>Iron oxidizes to orange rust, which explains the red streaks. Small amounts are part of a healthy diet, it is a common cause of water tasting metallic, and it is mostly viewed as nontoxic.</p></div></div>
       <div class="step turn" data-i="2.5"><p class="turn-t">Then come the metals that make it dangerous.</p></div>
       <div class="step" data-i="3"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">Cu</span><span>≈ 3-6% by weight</span><span class="step-tag">Toxic</span></p>
-        <h3>Copper</h3><p>Copper oxidizes to bright green. It is toxic to plants and, in high amounts, harmful to people and fish. Was the lifeblood of the region and is currently what makes the slag worth money.</p></div></div>
+        <h3>Copper</h3><p>Copper oxidizes to bright green. It is toxic to plants and, in high amounts, harmful to people and fish. It was the lifeblood of the region and is what makes the slag worth money today.</p></div></div>
       <div class="step" data-i="4"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">Pb</span><span>≈ 2-3% by weight</span><span class="step-tag">Toxic</span></p>
-        <h3>Lead</h3><p>Lead was naturally found near copper is spread all through the slag. It is extremely toxic to people and fish, and is infamous for damaging developing brains.</p></div></div>
+        <h3>Lead</h3><p>Lead is found naturally alongside copper and is spread all through the slag. It is extremely toxic to people and fish, and is infamous for damaging developing brains.</p></div></div>
       <div class="step" data-i="5"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">As</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
-        <h3>Arsenic</h3><p>Arsenic is a known carcinogen. Was concentrated through the refining process, while most of it was likley put into the air through dust and smoke pollution, still around 20% of the exposed arsionic is still in the slag. Linked to kidney cancer, heart and blood vessel disease, and diabetes.</p></div></div>
+        <h3>Arsenic</h3><p>Arsenic is a known carcinogen. Refining concentrated it. Most of the arsenic in copper smelting leaves as dust and smoke, but studies find about 7&ndash;17% of it stays in the slag.<sup><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11012958/" target="_blank" rel="noopener" title="You et al., Molecules, 2024">&#8599;</a></sup> It is linked to kidney cancer, heart and blood vessel disease, and diabetes.</p></div></div>
       <div class="step" data-i="6"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">Cd</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
-        <h3>Cadmium</h3><p>Cadmium is a known human carcinogen. It is extremely toxic to humans along with plants and fish. A rare metal but highly linked to copper refining</p></div></div>
+        <h3>Cadmium</h3><p>Cadmium is a known human carcinogen. It is extremely toxic to people, plants and fish. It is a rare metal, but closely linked to copper refining.</p></div></div>
       <div class="step" data-i="7"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">Zn</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
         <h3>Zinc</h3><p>Zinc is needed in the human diet, but in excess it stops plant growth and harms fish.</p></div></div>
@@ -654,10 +690,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="split">
       <div class="stack">
         <h3>The Issue With Being Close To The Water</h3>
-        <p>Crushing rock into small pieces greatly increases its surface area, and more surface means more metal can leach out into water. That is what happened with the stamp sands around Torch Lake, where fish grew tumors and plant life died, and it prompted one of the nations's first Superfund sites.</p>
+        <p>Crushing rock into small pieces greatly increases its surface area, and more surface means more metal can leach out into water. That is what happened with the stamp sands around Torch Lake, where fish grew tumors and plant life died, and it prompted one of the nation's early Superfund sites.</p>
         <p>Slag behaves the same way over time. A U.S. Geological Survey study of slag piles found that weathering can release the trace metals trapped inside.</p>
         <blockquote>“Weathering of slag piles, many of which were deposited along stream banks, potentially may release these trace elements into the environment.”<cite>USGS Eastern Mineral and Environmental Resources Science Center</cite></blockquote>
-        <p>The Keweenaw's brutally long freeze and thaw seasons crack the slag apart, much as they break up our roads and the foundations of our 100+ year old homes. Oddly, after rain, people have noticed plants near the slag feild turning brown and dying rather than thriving.</p>
+        <p>The Keweenaw's brutally long freeze-and-thaw seasons crack the slag apart, much as they break up our roads and the foundations of our 100+ year old homes. Oddly, after rain, people have noticed plants near the slag field turning brown and dying rather than thriving.</p>
       </div>
       <figure style="margin:0">
         <img src="quincy-beach-site/slag-field-pooling.jpg" alt="Standing water pooled on the slag field with weeds and dead grass, the Portage behind">
@@ -794,12 +830,12 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   <div class="wrap">
     <div class="col stack">
       <h2>The Portage is protected water</h2>
-      <p class="lede">The slag sits on the shore of the Keweenaw Waterway, which most of us call the Portage. Michigan and feral law treats it as part of the Great Lakes system which is one of the most protected bodies of water in the world.</p>
+      <p class="lede">The slag sits on the shore of the Keweenaw Waterway, which most of us call the Portage. Michigan and federal law treat it as part of the Great Lakes system, which is one of the most protected bodies of water in the world.</p>
     </div>
     <div class="split">
       <figure style="margin:0">
         <img src="quincy-beach-site/portage-overlook.jpg" alt="The Portage waterway and lift bridge between Houghton and Hancock in fall, seen from the hills" loading="lazy">
-        <figcaption>The Portage between Houghton and Hancock in fall. Taken atop of the old quincy mine rail near the current Mont Ripley Ski Area</figcaption>
+        <figcaption>The Portage between Houghton and Hancock in fall. Taken from atop the old Quincy Mine rail line near the current Mont Ripley Ski Area</figcaption>
       </figure>
       <div class="stack">
         <h3>What the waterway is</h3>
@@ -829,7 +865,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </article>
       <article class="law">
         <h4>Torch Lake Area of Concern</h4>
-        <p>Next door, Torch Lake is one of 31 U.S. Great Lakes Areas of Concern. It still has restrictions on eating fish and degraded lake-bottom habitat. Its fish tumor problem was officially resolved in 2007. Yet warnings still remain.</p>
+        <p>Next door, Torch Lake is one of 31 U.S. Great Lakes Areas of Concern. It still has restrictions on eating fish and degraded lake-bottom habitat. Its fish tumor problem was officially resolved in 2007, yet warnings still remain.</p>
         <p class="law-src"><a href="https://www.epa.gov/great-lakes-aocs/torch-lake-aoc" target="_blank" rel="noopener">EPA: Torch Lake Area of Concern ↗</a></p>
       </article>
     </div>
@@ -838,7 +874,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       <div class="stack">
         <h3>What it means for this project</h3>
         <ul class="means">
-          <li><strong>The slag is the concern is too close to the water.</strong> If metals from the piles reach the Portage at any level, that runs against Rule 57. This Slag is dangously close to what is one of the most imporant and protected ecological waterways in the nation.</li>
+          <li><strong>The slag is too close to the water.</strong> If metals from the piles reach the Portage at harmful levels, that runs against Rule 57. This slag is dangerously close to one of the most important and protected waterways in the nation.</li>
           <li><strong>Building a beach needs permits.</strong> Placing sand, fill or a breakwater in the water will go through one EGLE and Army Corps Joint Permit Application. That covers state laws on inland lakes and streams (Part 301) or Great Lakes bottomlands (Part 325), and the federal Rivers and Harbors Act (Section 10) and Clean Water Act (Section 404).</li>
           <li><strong>Moving slag by barge.</strong> Loading barges on a working shipping canal has to be done without spilling slag into the water.</li>
           <li><strong>Removing the Slag Solves the Problem.</strong> Removing the slag takes a pollution source off the shore of a Great Lakes connecting water, which is exactly the kind of cleanup these laws exist to encourage.</li>
@@ -981,14 +1017,14 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 <section id="plan">
   <div class="wrap">
     <div class="col stack">
-      <h2>Lets sell off the slag and pay for a beach</h2>
+      <h2>Let's sell off the slag and pay for a beach</h2>
       <p class="lede">The slag that makes this land a liability may also pay to fix it. Here is the idea in five steps.</p>
     </div>
     <ol class="steps">
       <li><span class="n">1</span><h3>Test</h3><p>Measure what's really in the slag and the nearby water, working with the EPA, EGLE and Michigan Tech researchers.</p></li>
-      <li><span class="n">2</span><h3>Remove</h3><p>Use EPA cleanup guidelines and funding, with local construction crews doing the work. This keeps influx of goverment money local.</p></li>
+      <li><span class="n">2</span><h3>Remove</h3><p>Use EPA cleanup guidelines and funding, with local construction crews doing the work. This keeps the influx of government money local.</p></li>
       <li><span class="n">3</span><h3>Sell</h3><p>Sell the copper-bearing slag on the open market. Shipping by barge from the site's old dock area is the cheapest route.</p></li>
-      <li><span class="n">4</span><h3>Build</h3><p>If necessary lay down a soil barrier, backfill with native soil, lay sand, and use the aboundant quincy mine rock to build a breakwater that protects the bay.</p></li>
+      <li><span class="n">4</span><h3>Build</h3><p>If necessary, lay down a soil barrier, backfill with native soil, lay sand, and use the abundant Quincy Mine rock to build a breakwater that protects the bay.</p></li>
       <li><span class="n">5</span><h3>Reinvest</h3><p>Put leftover revenue into a community fund that keeps paying for the park along with other projects the community deems vital.</p></li>
     </ol>
 
@@ -1040,7 +1076,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="split" style="margin-top:3.5rem">
       <figure style="margin:0">
         <img src="quincy-beach-site/smelter-waterfront.jpg" alt="The brick Quincy smelter buildings and tall stack on the waterfront, with Mont Ripley's green ski hill behind">
-        <figcaption>An old photo of the smelter before the 2014 rennovations, notice the "SAVEQUINCYSMELTER.COM" Banner on the fence line</figcaption>
+        <figcaption>An old photo of the smelter before the 2014 renovations. Notice the "SAVEQUINCYSMELTER.COM" Banner on the fence line</figcaption>
       </figure>
       <div class="stack">
         <h3>What the park could hold</h3>
@@ -1052,7 +1088,81 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </div>
     </div>
 
+    <div class="ideas" id="ideas">
+      <div class="col stack">
+        <h3>What would you put here?</h3>
+        <p>This is your waterfront. Tell us what you'd want to see on it. Ideas show up on this page after a quick check. We ask for your email only to confirm you're a real person, and it is never shown or shared.</p>
+      </div>
+      <form class="idea-form" id="idea-form" novalidate>
+        <div class="if-row">
+          <label class="if-f"><span>First name <em>(optional, shown with your idea)</em></span><input type="text" name="name" maxlength="40" autocomplete="given-name"></label>
+          <label class="if-f"><span>Where are you from? <em>(optional, shown)</em></span><input type="text" name="from" maxlength="60" placeholder="Houghton, Hancock, Chassell..."></label>
+        </div>
+        <label class="if-f"><span>Email <em>(required, kept private)</em></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+        <label class="if-f"><span>Your idea</span><textarea name="idea" required maxlength="400" rows="3" placeholder="A sledding hill, a farmers market, a dog beach..."></textarea></label>
+        <div class="if-foot"><button type="submit" class="btn if-btn">Add my idea</button><p class="if-msg" id="idea-msg" role="status" aria-live="polite"></p></div>
+      </form>
+      <div class="idea-wall-head"><h4>Ideas from the community</h4><span id="idea-count"></span></div>
+      <ul class="idea-wall" id="idea-wall"><li class="idea-empty">No ideas posted yet. Be the first.</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="win" id="why">
+  <div class="wrap">
+    <div class="col stack">
+      <h2>A win for the water, the economy and Houghton</h2>
+      <p class="lede">It is exceedingly rare for one project to help the environment, the economy and the community all at once. Most cleanups cost money and give nothing back. This one pulls a pollution source off a protected waterway, pays for itself with the copper it removes, and leaves Houghton with something it can use for generations.</p>
+    </div>
+    <div class="win-grid">
+      <article class="win-card env">
+        <p class="win-k">Environment</p>
+        <h3>Cleaner water</h3>
+        <ul>
+          <li>Takes toxic metals off the shore of a Great Lakes connecting water.</li>
+          <li>Ends the freeze-thaw breakdown and runoff into the Portage.</li>
+          <li>Turns barren slag and weeds into native plants and monarch habitat.</li>
+        </ul>
+      </article>
+      <article class="win-card eco">
+        <p class="win-k">Economy</p>
+        <h3>Money that stays local</h3>
+        <ul>
+          <li>Federal and state cleanup money pays local construction crews.</li>
+          <li>Selling the copper in the slag covers costs, and leftover revenue goes into a community fund.</li>
+          <li>Unused land becomes a destination that draws visitors and new small businesses.</li>
+        </ul>
+      </article>
+      <article class="win-card soc">
+        <p class="win-k">Community</p>
+        <h3>A place for everyone</h3>
+        <ul>
+          <li>A free public beach with the best view of Houghton.</li>
+          <li>A year-round gathering spot for families, students and visitors.</li>
+          <li>A project the whole town can build and be proud of.</li>
+        </ul>
+      </article>
+    </div>
+
     <div class="col stack" style="margin-top:3.5rem">
+      <h3>What it means for Houghton's economy</h3>
+      <p>Tourism is already one of the area's biggest industries. In 2024, visitors spent about <strong>$104.5 million</strong> in Houghton County, supporting <strong>865 direct jobs</strong> and <strong>$10.6 million</strong> in state and local taxes.<sup><a href="#src-tourism">†</a></sup> Waterfront and outdoor spaces are a big part of why people come. A new beach and park right across from downtown adds to that draw, and every visitor who stays longer spends more at Houghton's shops, restaurants and hotels.</p>
+    </div>
+    <ul class="econ">
+      <li><b>Local jobs</b><span>Removal, hauling, backfill and landscaping are work for local crews. After that, the park needs people to run it.</span></li>
+      <li><b>Copper revenue</b><span>Slag sold on the open market brings in money that would otherwise sit in a pile. What's left after costs builds a community fund for the park and other local projects.</span></li>
+      <li><b>New businesses</b><span>Kayak and canoe rentals, food stands, markets, festivals and winter skating all create room for small local businesses.</span></li>
+      <li><b>Higher property values</b><span>Research across the U.S. finds that homes near well-kept parks tend to be worth more.<sup><a href="#src-parks">‡</a></sup> Higher values grow the local tax base without raising rates.</span></li>
+      <li><b>Waterfront put to use</b><span>Today the site produces no tax revenue, no recreation and no jobs. After the cleanup it does all three.</span></li>
+      <li><b>Lower long-term risk</b><span>Cleaning up now heads off the costs of contaminated water, sick fish and lost recreation later.</span></li>
+    </ul>
+    <p class="small muted" style="margin-top:1.4rem" id="src-tourism">† Michigan Economic Development Corporation, 2024 visitor spending impact report, as reported by <a href="https://www.mininggazette.com/news/business/2025/10/making-an-impact-2/" target="_blank" rel="noopener">The Daily Mining Gazette</a> and <a href="https://www.wnmufm.org/economy/2025-10-07/tourism-dollars" target="_blank" rel="noopener">WNMU</a>.<br><span id="src-parks">‡ John L. Crompton, <a href="https://college.agrilife.org/rptsweb/wp-content/uploads/sites/21/2020/08/The-impact-of-parks-on-property-values-empirical-evidence-from-the-past-two-decades-in-the-United-States.pdf" target="_blank" rel="noopener">The impact of parks on property values</a>, Texas A&amp;M University.</span></p>
+  </div>
+</section>
+
+<section id="feasible">
+  <div class="wrap">
+    <div class="col stack">
       <h3>Why it's feasible</h3>
     </div>
     <ul class="benefits">
@@ -1128,6 +1238,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <li>EGLE, <a href="https://www.michigan.gov/egle/about/organization/remediation-and-redevelopment/abandoned-mining-wastes/project-area-and-history" target="_blank" rel="noopener">Abandoned mining wastes: project area and history</a></li>
         <li>EPA, <a href="https://www.epaosc.org/site/site_profile.aspx?site_id=8829" target="_blank" rel="noopener">Michigan Smelter removal site profile</a></li>
         <li>EPA, <a href="https://www.epa.gov/newsreleases/epa-announces-updated-cleanup-plan-torch-lake-superfund-site-houghton-county-michigan" target="_blank" rel="noopener">Updated cleanup plan for the Torch Lake Superfund site</a></li>
+        <li>You, Hu, Zhou and Liu, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11012958/" target="_blank" rel="noopener">Speciation and environmental stability of arsenic in copper slag tailing</a>, <i>Molecules</i>, 2024</li>
         <li>EPA, <a href="https://www.epa.gov/sites/default/files/2014-12/documents/miwqs-keweenaw.pdf" target="_blank" rel="noopener">Michigan water quality standards (Keweenaw)</a></li>
         <li>CDC / ATSDR, <a href="https://www.atsdr.cdc.gov/HAC/pha/TorchLakeSuperfundSite/TorchLakeSuperfundSitePhysicalHazardsPHAFinal03132013.pdf" target="_blank" rel="noopener">Torch Lake Superfund site public health assessment</a></li>
         <li>National Park Service, <a href="https://www.nps.gov/kewe/learn/nature/environmental-impacts-of-mining-in-the-keweenaw.htm" target="_blank" rel="noopener">Environmental impacts of mining in the Keweenaw</a> and <a href="https://www.nps.gov/kewe/learn/management/advisory-commission.htm" target="_blank" rel="noopener">Keweenaw NHP Advisory Commission</a></li>
@@ -1591,6 +1702,50 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   $('share-copy').addEventListener('click',function(){copy(url,'Link copied.')});
   $('share-copy-msg').addEventListener('click',function(){copy(msg,'Message copied.')});
   if(navigator.share){ var n=$('share-native'); n.hidden=false; n.addEventListener('click',function(){ navigator.share({title:title,text:msg.replace(' '+url,''),url:url}).catch(function(){}); }); }
+})();
+</script>
+<script>
+/* Community ideas. Setup steps are in ideas-form-setup.md. Until the four values below are filled in, the form explains that submissions are not open yet. */
+(function(){
+  var IDEAS={
+    formAction:'https://docs.google.com/forms/d/e/1FAIpQLSdNC0FeJeklkWklY-0dwvXPS1jhAQ_PIPf3Rq4op1v-NrAJ4A/formResponse',
+    nameEntry:'entry.834971016',
+    fromEntry:'entry.741995426',
+    emailEntry:'entry.987457604',
+    ideaEntry:'entry.1927131129',
+    csv:'https://docs.google.com/spreadsheets/d/e/2PACX-1vQnyIFNngWuhdc5kawbDuZuRhDxEiiD30sm3MwqUdF9TeVUUrqVf5-p-tU0FTjWRuxJnQzwTkassfXs/pub?output=csv'
+  };
+  var form=document.getElementById('idea-form'), wall=document.getElementById('idea-wall'), msg=document.getElementById('idea-msg'), cnt=document.getElementById('idea-count');
+  if(!form) return;
+  function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
+  function card(idea,name,from,isNew){var li=document.createElement('li');if(isNew)li.className='new';var who=(name||'A neighbor')+(from?', '+from:'');li.innerHTML=esc(idea)+'<small>'+(isNew?'Your idea, waiting for a quick check':esc(who))+'</small>';return li}
+  function parseCSV(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
+  if(IDEAS.csv){fetch(IDEAS.csv,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
+    var all=parseCSV(t); if(all.length<2) return;
+    var h=all[0].map(function(x){return x.trim().toLowerCase()});
+    function col(re){for(var i=0;i<h.length;i++) if(re.test(h[i])) return i; return -1}
+    var ci=col(/idea/), cn=col(/name/), cf=col(/where|from|town/), ca=col(/approv/);
+    if(ci<0) return;
+    var rows=all.slice(1).filter(function(r){return r[ci]&&r[ci].trim()&&(ca<0||/^true$/i.test((r[ca]||'').trim()))});
+    if(!rows.length) return; wall.innerHTML='';
+    rows.reverse().forEach(function(r){wall.appendChild(card(r[ci].trim(),cn<0?'':(r[cn]||'').trim(),cf<0?'':(r[cf]||'').trim()))});
+    cnt.textContent=rows.length+(rows.length==1?' idea':' ideas');
+  }).catch(function(){})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=form.name.value.trim(), from=form.from.value.trim(), email=form.email.value.trim(), idea=form.idea.value.trim();
+    msg.className='if-msg';
+    if(!idea){msg.textContent='Please write your idea first.';msg.className='if-msg err';form.idea.focus();return}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){msg.textContent='Please add a valid email so we can confirm the idea is yours.';msg.className='if-msg err';form.email.focus();return}
+    if(!IDEAS.formAction){msg.textContent='Idea submissions are not switched on yet. Check back soon.';msg.className='if-msg err';return}
+    var fd=new FormData();fd.append(IDEAS.nameEntry,name);fd.append(IDEAS.fromEntry,from);fd.append(IDEAS.emailEntry,email);fd.append(IDEAS.ideaEntry,idea);
+    var btn=form.querySelector('button');btn.disabled=true;msg.textContent='Sending...';
+    fetch(IDEAS.formAction,{method:'POST',mode:'no-cors',body:fd}).then(function(){
+      var empty=wall.querySelector('.idea-empty');if(empty)empty.remove();
+      wall.insertBefore(card(idea,name,from,true),wall.firstChild);
+      form.reset();msg.textContent='Thanks! Your idea will appear here once it has been checked.';msg.className='if-msg ok';
+    }).catch(function(){msg.textContent='Something went wrong. Please try again.';msg.className='if-msg err'}).then(function(){btn.disabled=false});
+  });
 })();
 </script>
 </body>
