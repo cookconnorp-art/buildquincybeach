@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://buildqunicybeach.org/quincy-beach-site/sharescreen.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Azeret+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
 <style>
 /* Layout: one long scroll, full-bleed photo bands alternating with a 68ch reading column; the slag's own elements (Cu, Pb, As, Cd, Zn) appear as periodic-table tiles. */
 :root{
@@ -39,7 +39,7 @@
   --hero-fg:#ffffff;
   --display:"Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
   --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"Azeret Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --mono:"Montserrat", "Helvetica Neue", Arial, sans-serif;
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
 }
@@ -79,11 +79,14 @@ section + section{border-top:1px solid var(--line)}
 /* nav */
 .nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--bg)}
-.nav .wrap{display:flex;align-items:center;gap:1.5rem;padding-block:.7rem;overflow-x:auto;scrollbar-width:none}
-.nav .brand{font:800 1.15rem/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-.nav ul{display:flex;gap:1.1rem;list-style:none;margin:0 0 0 auto;padding:0}
-.nav ul a{font:500 .8rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap}
+.nav .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.7rem}
+.nav ul{overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.nav ul::-webkit-scrollbar{display:none}
+.nav .brand{flex:none;font:800 1.15rem/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav ul{display:flex;gap:.35rem;list-style:none;margin:0 0 0 auto;padding:0}
+.nav ul a{display:block;font:600 .78rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:.5rem .65rem;border:1.5px solid transparent;border-radius:6px;transition:color .25s,border-color .25s,background .25s}
 .nav ul a:hover{color:var(--ink)}
+.nav ul a.on{color:var(--verdigris);border-color:var(--verdigris);background:color-mix(in srgb,var(--verdigris) 8%,transparent)}
 @media (max-width:760px){.nav ul{margin-left:0}}
 
 /* hero */
@@ -541,7 +544,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top">Quincy Beach</a>
+    <a class="brand" href="#top">quincybeach.org</a>
     <ul>
       <li><a href="#problem">The slag</a></li>
       <li><a href="#waterway">Waterway</a></li>
@@ -559,7 +562,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   <div class="copy">
     <div class="wrap">
       <p class="eyebrow">Houghton County, Michigan · Keweenaw Waterway</p>
-      <h1>Quincy <span>Beach</span></h1>
+      <h1>Build Quincy <span>Beach</span></h1>
       <p>Millions of pounds of toxic copper slag have sat on the Portage waterfront since the Quincy smelter closed in 1971. It should be removed, sold for the copper it still holds, and replaced with a public beach and park for the benefit of the people that call this beautiful area home.</p>
       <div class="cta">
         <a class="btn btn-solid" href="#plan">See the plan</a>
@@ -1089,7 +1092,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 
     <div class="col stack" style="margin-top:3.5rem">
       <h3>What the copper could be worth</h3>
-      <p>Move the sliders to see how much copper could be in the slag fields and what it might sell for. Tap a market price to use it.</p>
+      <p>Move the sliders to see how much copper could be in the slag fields and what it might sell for. The price starts at today's copper spot price, and you can change it or tap a market price.</p>
     </div>
     <div class="calc" id="calc">
       <div class="calc-controls">
@@ -1107,7 +1110,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
           <div class="ctrl-top"><label for="c-price">Copper price</label><output id="o-price">$5.66/lb</output></div>
           <input type="range" id="c-price" min="1.5" max="8" step="0.01" value="5.66">
           <div class="tickers price-ticks" role="group" aria-label="Set price from a market figure">
-            <button type="button" class="tick" data-price="5.66"><span class="tk-l">Current</span><b>$5.66</b><span class="tk-s">COMEX spot, Nov 23, 2026</span></button>
+            <button type="button" class="tick" data-price="5.66" id="spot-tick"><span class="tk-l">Spot price</span><b id="spot-val">$5.66</b><span class="tk-s" id="spot-src">COMEX spot, Nov 23, 2026</span></button>
             <button type="button" class="tick" data-price="2.37"><span class="tk-l">10-yr low</span><b>$2.37</b><span class="tk-s">Mar 2020 avg (USGS)</span></button>
             <button type="button" class="tick" data-price="6.00"><span class="tk-l">12-mo forecast</span><b>$6.00</b><span class="tk-s">Trading Economics</span></button>
           </div>
@@ -1130,7 +1133,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         </dl>
       </div>
     </div>
-    <p class="small muted col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. Prices as of November 23, 2026.</p>
+    <p class="small muted col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. The copper price is the live spot price when it can be loaded, and otherwise the COMEX spot price from November 23, 2026.</p>
 
     <div class="park-hero">
       <img class="park-bg" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
@@ -1298,6 +1301,30 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <li>CDC / ATSDR, <a href="https://www.atsdr.cdc.gov/HAC/pha/TorchLakeSuperfundSite/TorchLakeSuperfundSitePhysicalHazardsPHAFinal03132013.pdf" target="_blank" rel="noopener">Torch Lake Superfund site public health assessment</a></li>
         <li>National Park Service, <a href="https://www.nps.gov/kewe/learn/nature/environmental-impacts-of-mining-in-the-keweenaw.htm" target="_blank" rel="noopener">Environmental impacts of mining in the Keweenaw</a> and <a href="https://www.nps.gov/kewe/learn/management/advisory-commission.htm" target="_blank" rel="noopener">Keweenaw NHP Advisory Commission</a></li>
         <li>NIH StatPearls, <a href="https://www.ncbi.nlm.nih.gov/books/NBK557806/" target="_blank" rel="noopener">Heavy metals toxicity</a></li>
+        <li>CDC / ATSDR, <a href="https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=37" target="_blank" rel="noopener">Toxic substances portal: copper</a></li>
+        <li>CDC / ATSDR, <a href="https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=3" target="_blank" rel="noopener">Toxic substances portal: arsenic</a></li>
+        <li>CDC / ATSDR, <a href="https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=15" target="_blank" rel="noopener">Toxic substances portal: cadmium</a></li>
+        <li>CDC / ATSDR, <a href="https://wwwn.cdc.gov/TSP/substances/ToxSubstance.aspx?toxid=54" target="_blank" rel="noopener">Toxic substances portal: zinc</a></li>
+        <li>EPA, <a href="https://www.epa.gov/lead" target="_blank" rel="noopener">Lead</a></li>
+        <li>Michigan Administrative Code, <a href="https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-323-1043" target="_blank" rel="noopener">Part 4, Rule 43 (definitions)</a></li>
+        <li>Michigan Administrative Code, <a href="https://www.law.cornell.edu/regulations/michigan/Mich-Admin-Code-R-323-1057" target="_blank" rel="noopener">Part 4, Rule 57 (toxic substances)</a></li>
+        <li>EPA, <a href="https://www.epa.gov/sites/default/files/2014-12/documents/mi-part4-wqs.pdf" target="_blank" rel="noopener">Michigan Part 4 water quality standards (EPA copy)</a></li>
+        <li>EPA, <a href="https://www.epa.gov/wqs-tech/water-quality-standards-regulations-michigan" target="_blank" rel="noopener">Water quality standards regulations: Michigan</a></li>
+        <li>EPA, <a href="https://www.epa.gov/greatlakes/lake-superior-zero-discharge-demonstration-program-and-critical-chemical-reduction" target="_blank" rel="noopener">Lake Superior Zero Discharge Demonstration Program</a></li>
+        <li>EPA, <a href="https://www.epa.gov/great-lakes-aocs/torch-lake-aoc" target="_blank" rel="noopener">Torch Lake Area of Concern</a></li>
+        <li>EGLE, <a href="https://www.michigan.gov/egle/about/organization/water-resources/joint-permit-application" target="_blank" rel="noopener">Joint Permit Application</a></li>
+        <li>EGLE, <a href="https://www.michigan.gov/egle/about/organization/water-resources/joint-permit-application/applicable-regulations" target="_blank" rel="noopener">Applicable regulations at the water's edge</a></li>
+        <li>The Mining Journal, <a href="https://www.miningjournal.net/news/local/2026/07/ongoing-army-corps-improvements-to-keweenaw-waterway-breakwater-continue-through-summer/" target="_blank" rel="noopener">Army Corps improvements to Keweenaw Waterway breakwater (2026)</a></li>
+        <li>The Daily Mining Gazette, <a href="https://www.mininggazette.com/news/business/2025/10/making-an-impact-2/" target="_blank" rel="noopener">Making an impact: 2024 visitor spending (MEDC report)</a></li>
+        <li>WNMU, <a href="https://www.wnmufm.org/economy/2025-10-07/tourism-dollars" target="_blank" rel="noopener">Tourism dollars in the Keweenaw</a></li>
+        <li>John L. Crompton, Texas A&amp;M, <a href="https://college.agrilife.org/rptsweb/wp-content/uploads/sites/21/2020/08/The-impact-of-parks-on-property-values-empirical-evidence-from-the-past-two-decades-in-the-United-States.pdf" target="_blank" rel="noopener">The impact of parks on property values</a></li>
+        <li>Gold API, <a href="https://gold-api.com/" target="_blank" rel="noopener">Live copper (HG) spot price feed</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Keweenaw_Waterway" target="_blank" rel="noopener">Keweenaw Waterway</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Copper" target="_blank" rel="noopener">Copper</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Lead" target="_blank" rel="noopener">Lead</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Arsenic" target="_blank" rel="noopener">Arsenic</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Cadmium" target="_blank" rel="noopener">Cadmium</a></li>
+        <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Zinc" target="_blank" rel="noopener">Zinc</a></li>
       </ol>
       <p class="small muted" style="margin-top:1.2rem">Slag volume, copper content and value figures are this project's own estimates from aerial measurements and will be updated after testing.</p>
     </div>
@@ -1395,6 +1422,19 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     pticks.forEach(function(t){ t.classList.toggle('on', Math.abs(+t.getAttribute('data-pct')-p)<0.05); });
   }
   [pct,price,err].forEach(function(i){ i.addEventListener('input',upd); });
+  /* live copper spot (USD per lb). Falls back to the saved price if the feed is unreachable. */
+  fetch('https://api.gold-api.com/price/HG').then(function(r){return r.json()}).then(function(d){
+    var v=+d.price; if(!(v>0)) return;
+    if(v>1000) v=v/2204.62; else if(v>40) v=v/2.20462;   /* per tonne or per kg, just in case */
+    if(v<0.5||v>40) return;
+    var vs=v.toFixed(2), tk=document.getElementById('spot-tick');
+    var untouched=Math.abs(+price.value-(+tk.getAttribute('data-price')))<0.005;
+    tk.setAttribute('data-price',vs); document.getElementById('spot-val').textContent='$'+vs;
+    var t=d.updatedAt?new Date(d.updatedAt):new Date();
+    document.getElementById('spot-src').textContent='Live, '+t.toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+    if(untouched) price.value=vs;
+    upd();
+  }).catch(function(){});
   ticks.forEach(function(t){ t.addEventListener('click',function(){ price.value=t.getAttribute('data-price'); upd(); }); });
   pticks.forEach(function(t){ t.addEventListener('click',function(){ pct.value=t.getAttribute('data-pct'); upd(); }); });
   upd();
@@ -1806,6 +1846,23 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       form.reset();msg.textContent='Thanks! Your idea will appear here once it has been checked.';msg.className='if-msg ok';
     }).catch(function(){msg.textContent='Something went wrong. Please try again.';msg.className='if-msg err'}).then(function(){btn.disabled=false});
   });
+})();
+</script>
+<script>
+/* highlight the menu item for the section in view */
+(function(){
+  var links=[].slice.call(document.querySelectorAll('.nav ul a[href^="#"]'));
+  var map={why:'plan',feasible:'plan'};
+  var secs=[].slice.call(document.querySelectorAll('main section[id], body > section[id]'));
+  var cur=null;
+  function update(){
+    var line=innerHeight*0.35, id=null;
+    secs.forEach(function(sec){ if(sec.getBoundingClientRect().top<=line) id=sec.id; });
+    if(id && map[id]) id=map[id];
+    if(id===cur) return; cur=id;
+    links.forEach(function(a){ var on=a.getAttribute('href')==='#'+id; a.classList.toggle('on',on); if(on){a.setAttribute('aria-current','true'); var ul=a.closest('ul'); if(ul&&ul.scrollWidth>ul.clientWidth){ var ar=a.getBoundingClientRect(),ur=ul.getBoundingClientRect(); ul.scrollTo({left:ul.scrollLeft+(ar.left-ur.left)-(ur.width-ar.width)/2,behavior:'smooth'}); }} else a.removeAttribute('aria-current'); });
+  }
+  addEventListener('scroll',update,{passive:true}); addEventListener('resize',update); update();
 })();
 </script>
 </body>
