@@ -195,6 +195,11 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
  .park-hero{display:flex}.park-cap{order:2}
 }
 
+.has-hero{padding-top:0}
+.hist-hero{margin-top:0;min-height:88vh}
+.hist-hero .park-bg{object-position:center 40%}
+.hist-hero + .collapse .collapse-in > :first-child{margin-top:2.5rem}
+.park-hero:not(.hist-hero) .park-bg{object-position:70% center}
 /* three wins */
 .win{background:var(--surface);border-block:1px solid var(--line)}
 .win-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2.2rem}
@@ -947,17 +952,16 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   </div>
 </section>
 
-<figure class="bleed">
-  <img src="quincy-beach-site/quincy-smelter-1906.jpg" alt="Black and white photo of the Quincy smelter on the Portage waterfront in 1906, smoke rising from its stacks">
-  <figcaption>The Quincy smelter in 1906. Photo courtesy of Michigan Tech Archives.</figcaption>
-</figure>
-
-<section id="history">
+<section id="history" class="has-hero">
   <div class="wrap">
-    <div class="col stack">
-      <h2>A century of copper</h2>
-      <p class="lede">Houghton was America's first mining boom town, and copper was king from the 1890s to the 1930s. The Quincy Smelting Works, on the Hancock side of the Portage below Mont Ripley, smelted billions of pounds of it and loaded freighters from its own docks.</p>
-      <button class="more-btn" type="button" id="hist-btn" aria-expanded="false" aria-controls="hist-more"><span>Learn more about the smelter and its history</span><i aria-hidden="true"></i></button>
+    <div class="park-hero hist-hero">
+      <img class="park-bg" src="quincy-beach-site/quincy-smelter-1906.jpg" alt="Black and white photo of the Quincy smelter on the Portage waterfront in 1906, smoke rising from its stacks" loading="lazy">
+      <div class="park-panel">
+        <h2>A century of copper</h2>
+        <p class="park-lead">Houghton was America's first mining boom town, and copper was king from the 1890s to the 1930s. The Quincy Smelting Works, on the Hancock side of the Portage below Mont Ripley, smelted billions of pounds of it and loaded freighters from its own docks.</p>
+        <button class="more-btn" type="button" id="hist-btn" aria-expanded="false" aria-controls="hist-more"><span>Learn more about the smelter and its history</span><i aria-hidden="true"></i></button>
+      </div>
+      <p class="park-cap">The Quincy smelter in 1906. Photo courtesy of Michigan Tech Archives.</p>
     </div>
     <div class="collapse" id="hist-more"><div class="collapse-in">
     <div class="col stack">
@@ -1129,7 +1133,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <p class="small muted col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. Prices as of November 23, 2026.</p>
 
     <div class="park-hero">
-      <img class="park-bg" src="quincy-beach-site/smelter-waterfront.jpg" alt="The brick Quincy smelter buildings and tall stack on the waterfront, with Mont Ripley's green ski hill behind" loading="lazy">
+      <img class="park-bg" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
       <div class="park-panel">
         <h2>What the park could hold</h2>
         <p class="park-lead">A pristine beach on a protected bay, with the best view of Houghton, and room for much more. Below are our ideas alongside ideas sent in by people from the community.</p>
@@ -1154,7 +1158,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         </div>
         <p class="park-note">Houghton already loves its waterfront spots: the Hancock Rec Center, Chutes and Ladders, East Houghton Waterfront Park and Prince's Point. One more would only help.</p>
       </div>
-      <p class="park-cap">An old photo of the smelter before the 2014 renovations. Notice the "SAVEQUINCYSMELTER.ORG" banner on the fence line</p>
+      <p class="park-cap">Concept illustration of the site from above.</p>
     </div>
   </div>
 </section>
