@@ -136,14 +136,31 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
 .if-btn[disabled]{opacity:.6;cursor:default}
 .if-msg{margin:0;font-size:.9rem;color:var(--muted)}
 .if-msg.ok{color:var(--verdigris);font-weight:600}.if-msg.err{color:var(--danger)}
-.idea-wall-head{display:flex;align-items:baseline;gap:.8rem;margin-top:2.2rem}
-.idea-wall-head h4{margin:0;font:800 1.15rem/1.2 var(--display);letter-spacing:.02em;text-transform:uppercase}
-.idea-wall-head span{font:500 .78rem/1 var(--mono);color:var(--muted)}
-.idea-wall{list-style:none;padding:0;margin:1rem 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.75rem}
-.idea-wall li{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--copper);padding:.8rem .95rem;font-size:.95rem;line-height:1.45}
-.idea-wall li.new{border-left-color:var(--verdigris)}
-.idea-wall li small{display:block;margin-top:.45rem;font:500 .75rem/1 var(--mono);color:var(--muted)}
-.idea-wall li.idea-empty{border-left-color:var(--line);color:var(--muted)}
+.cloud-legend{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;margin-top:2rem;font:500 .78rem/1 var(--mono);color:var(--muted)}
+.cloud-legend .lg::before{content:"";display:inline-block;width:.8rem;height:.8rem;border-radius:50%;margin-right:.45rem;vertical-align:-.1rem;background:var(--c)}
+.lg.ours{--c:var(--copper)}.lg.comm{--c:var(--verdigris)}
+.cloud{list-style:none;margin:1rem 0 0;padding:clamp(1.2rem,3vw,2.2rem) clamp(.8rem,3vw,2rem);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:1.1rem 1rem;border-radius:18px;position:relative;overflow:hidden;
+ background:radial-gradient(60% 80% at 20% 20%,rgba(232,215,176,.45),transparent 70%),radial-gradient(60% 80% at 85% 80%,rgba(34,115,95,.18),transparent 70%),var(--surface);border:1px solid var(--line)}
+.fl{--c:var(--copper);position:relative;max-width:min(320px,100%);padding:.6rem 1rem;border-radius:999px;background:color-mix(in srgb,var(--c) 12%,var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);color:var(--ink);font-size:.95rem;line-height:1.3;text-align:center;
+ box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c) 70%,transparent);animation:drift var(--d,8s) ease-in-out var(--dl,0s) infinite alternate;transition:box-shadow .25s,background .25s;will-change:transform}
+.fl.comm{--c:var(--verdigris);border-radius:14px}
+.fl small{display:block;margin-top:.2rem;font:500 .7rem/1.2 var(--mono);color:var(--muted)}
+.fl.new{animation:pop .6s cubic-bezier(.2,1.4,.4,1) both,drift var(--d,8s) ease-in-out .6s infinite alternate}
+.fl:hover{background:color-mix(in srgb,var(--c) 22%,var(--surface));box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent),0 10px 24px -8px color-mix(in srgb,var(--c) 80%,transparent);animation-play-state:paused}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--x,6px),var(--y,-8px)) rotate(var(--r,1deg))}100%{transform:translate(calc(var(--x,6px)*-.6),calc(var(--y,-8px)*.4)) rotate(calc(var(--r,1deg)*-1))}}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion: reduce){.fl,.fl.new{animation:none}}
+.add-wrap{display:flex;justify-content:center;margin-top:1.4rem}
+.more-btn{display:inline-flex;align-items:center;gap:.7rem;font:600 .95rem/1 var(--body);color:var(--verdigris);background:transparent;border:1.5px solid var(--verdigris);border-radius:999px;padding:.75rem 1.2rem;cursor:pointer;margin-top:.6rem;width:max-content;max-width:100%}
+.more-btn:hover{background:var(--verdigris);color:#fff}
+.more-btn i{width:.55rem;height:.55rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.more-btn[aria-expanded="true"] i{transform:translateY(2px) rotate(-135deg)}
+.collapse{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s ease}
+.collapse.open{grid-template-rows:1fr}
+.collapse-in{overflow:hidden;min-height:0;visibility:hidden;transition:visibility 0s .5s}
+.collapse.open .collapse-in{visibility:visible;transition:visibility 0s}
+.idea-form{margin-left:auto;margin-right:auto}
+@media (prefers-reduced-motion: reduce){.collapse{transition:none}}
 /* three wins */
 .win{background:var(--surface);border-block:1px solid var(--line)}
 .win-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;margin-top:2.2rem}
@@ -876,7 +893,6 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <ul class="means">
           <li><strong>The slag is too close to the water.</strong> If metals from the piles reach the Portage at harmful levels, that runs against Rule 57. This slag is dangerously close to one of the most important and protected waterways in the nation.</li>
           <li><strong>Building a beach needs permits.</strong> Placing sand, fill or a breakwater in the water will go through one EGLE and Army Corps Joint Permit Application. That covers state laws on inland lakes and streams (Part 301) or Great Lakes bottomlands (Part 325), and the federal Rivers and Harbors Act (Section 10) and Clean Water Act (Section 404).</li>
-          <li><strong>Moving slag by barge.</strong> Loading barges on a working shipping canal has to be done without spilling slag into the water.</li>
           <li><strong>Removing the Slag Solves the Problem.</strong> Removing the slag takes a pollution source off the shore of a Great Lakes connecting water, which is exactly the kind of cleanup these laws exist to encourage.</li>
         </ul>
       </div>
@@ -907,6 +923,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="col stack">
       <h2>A century of copper</h2>
       <p class="lede">Houghton was America's first mining boom town, and copper was king from the 1890s to the 1930s. The Quincy Smelting Works, on the Hancock side of the Portage below Mont Ripley, smelted billions of pounds of it and loaded freighters from its own docks.</p>
+      <button class="more-btn" type="button" id="hist-btn" aria-expanded="false" aria-controls="hist-more"><span>Learn more about the smelter and its history</span><i aria-hidden="true"></i></button>
+    </div>
+    <div class="collapse" id="hist-more"><div class="collapse-in">
+    <div class="col stack">
       <p>The smelter is now a protected landmark, and the only copper smelter of its era still standing. This project is about the land next to it: roughly 12 acres of slag fields that no one uses.</p>
     </div>
     <p class="small muted" style="margin-top:1.4rem">Hover over or tap a year to see what happened since the date before it.</p>
@@ -956,6 +976,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <div class="tl-more" id="tl-10"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/view-today.jpg" alt="The slag fields today, from the hill above US-41." loading="lazy"><figcaption>The slag fields today, from the hill above US-41.</figcaption></figure><div class="tl-facts"><p class="eyebrow">Since 2016</p><ul><li>Houghton has 8,386 people as of 2020.</li><li>The slag piles, up to 20 feet tall, still sit on the Portage beside the smelter.</li></ul></div></div></div>
       </li>
     </ol>
+    </div></div>
   </div>
 </section>
 
@@ -1076,34 +1097,33 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="split" style="margin-top:3.5rem">
       <figure style="margin:0">
         <img src="quincy-beach-site/smelter-waterfront.jpg" alt="The brick Quincy smelter buildings and tall stack on the waterfront, with Mont Ripley's green ski hill behind">
-        <figcaption>An old photo of the smelter before the 2014 renovations. Notice the "SAVEQUINCYSMELTER.COM" Banner on the fence line</figcaption>
+        <figcaption>An old photo of the smelter before the 2014 renovations. Notice the "SAVEQUINCYSMELTER.ORG" banner on the fence line</figcaption>
       </figure>
       <div class="stack">
         <h3>What the park could hold</h3>
-        <p>A pristine beach on a protected bay, with the best view of Houghton, and room for much more:</p>
-        <ul class="chips">
-          <li>Kayak and canoe rentals</li><li>Winter skating on the bay</li><li>Native plant and monarch refuge</li><li>Walking and biking trails</li><li>Fishing docks</li><li>Markets and festivals</li><li>Outdoor classrooms</li><li>Sports areas</li><li>Community statue garden</li>
-        </ul>
+        <p>A pristine beach on a protected bay, with the best view of Houghton, and room for much more. Below are our ideas alongside ideas sent in by people from the community.</p>
         <p class="small muted">Houghton already loves its waterfront spots: the Hancock Rec Center, Chutes and Ladders, East Houghton Waterfront Park and Prince's Point. One more would only help.</p>
       </div>
     </div>
 
     <div class="ideas" id="ideas">
-      <div class="col stack">
-        <h3>What would you put here?</h3>
-        <p>This is your waterfront. Tell us what you'd want to see on it. Ideas show up on this page after a quick check. We ask for your email only to confirm you're a real person, and it is never shown or shared.</p>
+      <div class="cloud-legend"><span class="lg ours">Our ideas</span><span class="lg comm">From the community</span><span id="idea-count"></span></div>
+      <ul class="cloud" id="idea-wall"><li class="fl">Kayak and canoe rentals</li><li class="fl">Winter skating on the bay</li><li class="fl">Native plant and monarch refuge</li><li class="fl">Walking and biking trails</li><li class="fl">Fishing docks</li><li class="fl">Markets and festivals</li><li class="fl">Outdoor classrooms</li><li class="fl">Sports areas</li><li class="fl">Community statue garden</li></ul>
+      <div class="add-wrap">
+        <button class="more-btn add-btn" type="button" id="add-btn" aria-expanded="false" aria-controls="add-more"><span>Want to add your own idea?</span><i aria-hidden="true"></i></button>
       </div>
-      <form class="idea-form" id="idea-form" novalidate>
-        <div class="if-row">
-          <label class="if-f"><span>First name <em>(optional, shown with your idea)</em></span><input type="text" name="name" maxlength="40" autocomplete="given-name"></label>
-          <label class="if-f"><span>Where are you from? <em>(optional, shown)</em></span><input type="text" name="from" maxlength="60" placeholder="Houghton, Hancock, Chassell..."></label>
-        </div>
-        <label class="if-f"><span>Email <em>(required, kept private)</em></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
-        <label class="if-f"><span>Your idea</span><textarea name="idea" required maxlength="400" rows="3" placeholder="A sledding hill, a farmers market, a dog beach..."></textarea></label>
-        <div class="if-foot"><button type="submit" class="btn if-btn">Add my idea</button><p class="if-msg" id="idea-msg" role="status" aria-live="polite"></p></div>
-      </form>
-      <div class="idea-wall-head"><h4>Ideas from the community</h4><span id="idea-count"></span></div>
-      <ul class="idea-wall" id="idea-wall"><li class="idea-empty">No ideas posted yet. Be the first.</li></ul>
+      <div class="collapse" id="add-more"><div class="collapse-in">
+        <p class="col" style="margin:1.2rem 0 0">This is your waterfront. Tell us what you'd want to see on it. Ideas show up here after a quick check. We ask for your email only to confirm you're a real person, and it is never shown or shared.</p>
+        <form class="idea-form" id="idea-form" novalidate>
+          <div class="if-row">
+            <label class="if-f"><span>First name <em>(optional, shown with your idea)</em></span><input type="text" name="name" maxlength="40" autocomplete="given-name"></label>
+            <label class="if-f"><span>Where are you from? <em>(optional, shown)</em></span><input type="text" name="from" maxlength="60" placeholder="Houghton, Hancock, Chassell..."></label>
+          </div>
+          <label class="if-f"><span>Email <em>(required, kept private)</em></span><input type="email" name="email" required maxlength="120" autocomplete="email"></label>
+          <label class="if-f"><span>Your idea</span><textarea name="idea" required maxlength="400" rows="3" placeholder="A sledding hill, a farmers market, a dog beach..."></textarea></label>
+          <div class="if-foot"><button type="submit" class="btn if-btn">Add my idea</button><p class="if-msg" id="idea-msg" role="status" aria-live="polite"></p></div>
+        </form>
+      </div></div>
     </div>
   </div>
 </section>
@@ -1717,8 +1737,13 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   };
   var form=document.getElementById('idea-form'), wall=document.getElementById('idea-wall'), msg=document.getElementById('idea-msg'), cnt=document.getElementById('idea-count');
   if(!form) return;
+  function float(el){var r=Math.random;el.style.setProperty('--d',(6+r()*5).toFixed(2)+'s');el.style.setProperty('--dl',(-r()*8).toFixed(2)+'s');el.style.setProperty('--x',((r()-.5)*14).toFixed(1)+'px');el.style.setProperty('--y',(-6-r()*8).toFixed(1)+'px');el.style.setProperty('--r',((r()-.5)*3).toFixed(2)+'deg')}
+  [].forEach.call(wall.querySelectorAll('.fl'),float);
+  function toggler(btn,box){btn.addEventListener('click',function(){var o=btn.getAttribute('aria-expanded')!=='true';btn.setAttribute('aria-expanded',o);box.classList.toggle('open',o)})}
+  toggler(document.getElementById('add-btn'),document.getElementById('add-more'));
+  var hb=document.getElementById('hist-btn');if(hb)toggler(hb,document.getElementById('hist-more'));
   function esc(t){var d=document.createElement('div');d.textContent=t;return d.innerHTML}
-  function card(idea,name,from,isNew){var li=document.createElement('li');if(isNew)li.className='new';var who=(name||'A neighbor')+(from?', '+from:'');li.innerHTML=esc(idea)+'<small>'+(isNew?'Your idea, waiting for a quick check':esc(who))+'</small>';return li}
+  function card(idea,name,from,isNew){var li=document.createElement('li');li.className='fl comm'+(isNew?' new':'');var who=(name||'A neighbor')+(from?', '+from:'');li.innerHTML=esc(idea)+'<small>'+(isNew?'Yours, waiting for a quick check':esc(who))+'</small>';return li}
   function parseCSV(t){var rows=[],r=[],f='',q=false;for(var i=0;i<t.length;i++){var c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){r.push(f);f=''}else if(c=='\n'||c=='\r'){if(c=='\r'&&t[i+1]=='\n')i++;r.push(f);rows.push(r);r=[];f=''}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows}
   if(IDEAS.csv){fetch(IDEAS.csv,{cache:'no-store'}).then(function(r){return r.text()}).then(function(t){
     var all=parseCSV(t); if(all.length<2) return;
@@ -1727,9 +1752,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     var ci=col(/idea/), cn=col(/name/), cf=col(/where|from|town/), ca=col(/approv/);
     if(ci<0) return;
     var rows=all.slice(1).filter(function(r){return r[ci]&&r[ci].trim()&&(ca<0||/^true$/i.test((r[ca]||'').trim()))});
-    if(!rows.length) return; wall.innerHTML='';
-    rows.reverse().forEach(function(r){wall.appendChild(card(r[ci].trim(),cn<0?'':(r[cn]||'').trim(),cf<0?'':(r[cf]||'').trim()))});
-    cnt.textContent=rows.length+(rows.length==1?' idea':' ideas');
+    if(!rows.length) return;
+    var ours=[].slice.call(wall.querySelectorAll('.fl:not(.comm)'));
+    rows.reverse().forEach(function(r,k){var c=card(r[ci].trim(),cn<0?'':(r[cn]||'').trim(),cf<0?'':(r[cf]||'').trim());var at=ours[(k*2+1)%(ours.length+1)];wall.insertBefore(c,at||null);float(c)});
+    cnt.textContent=rows.length+(rows.length==1?' community idea':' community ideas');
   }).catch(function(){})}
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -1741,8 +1767,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     var fd=new FormData();fd.append(IDEAS.nameEntry,name);fd.append(IDEAS.fromEntry,from);fd.append(IDEAS.emailEntry,email);fd.append(IDEAS.ideaEntry,idea);
     var btn=form.querySelector('button');btn.disabled=true;msg.textContent='Sending...';
     fetch(IDEAS.formAction,{method:'POST',mode:'no-cors',body:fd}).then(function(){
-      var empty=wall.querySelector('.idea-empty');if(empty)empty.remove();
-      wall.insertBefore(card(idea,name,from,true),wall.firstChild);
+      var nc=card(idea,name,from,true);wall.insertBefore(nc,wall.firstChild);float(nc);
       form.reset();msg.textContent='Thanks! Your idea will appear here once it has been checked.';msg.className='if-msg ok';
     }).catch(function(){msg.textContent='Something went wrong. Please try again.';msg.className='if-msg err'}).then(function(){btn.disabled=false});
   });
