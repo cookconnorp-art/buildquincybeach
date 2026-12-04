@@ -348,14 +348,14 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
 .orb.bad.now{background:var(--danger);border-color:var(--danger);color:#fff}
 .rock-cap{font:500 .78rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .steps-col{min-width:0;display:flex;flex-direction:column;gap:.9rem}
-.htrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;overscroll-behavior-x:contain;scrollbar-width:thin;gap:0;outline-offset:4px;padding-bottom:.4rem}
+.htrack{display:flex;overflow:hidden;scroll-behavior:smooth;gap:0;outline-offset:4px;cursor:pointer}
 .step{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;min-height:clamp(260px,42vh,400px);padding-right:1rem;box-sizing:border-box}
 .hnav{display:flex;align-items:center;gap:.6rem}
-.hnav button{width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.1rem/1 var(--display);cursor:pointer;display:grid;place-items:center}
+.hnav button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.1rem/1 var(--display);cursor:pointer;display:grid;place-items:center}
 .hnav button:hover:not(:disabled){background:var(--ink);color:var(--bg)}
 .hnav button:disabled{opacity:.35;cursor:default}
 .hdots{display:flex;gap:.35rem;flex-wrap:wrap}
-.hdots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.hdots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer}
 .hdots i.on{background:var(--ink)}
 .hdots i.bad.on{background:var(--danger)}
 .hhint{font:500 .74rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:auto}
@@ -686,11 +686,11 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
           <div class="rock-spin" id="rock-spin"><img src="quincy-beach-site/slag-rock.webp" alt="" aria-hidden="true"></div>
           <div class="orbs" aria-hidden="true"><span class="orb" data-i="0" style="--a:-90.0deg">Si</span><span class="orb" data-i="1" style="--a:-45.0deg">C</span><span class="orb" data-i="2" style="--a:0.0deg">Fe</span><span class="orb bad" data-i="3" style="--a:45.0deg">Cu</span><span class="orb bad" data-i="4" style="--a:90.0deg">Pb</span><span class="orb bad" data-i="5" style="--a:135.0deg">As</span><span class="orb bad" data-i="6" style="--a:180.0deg">Cd</span><span class="orb bad" data-i="7" style="--a:225.0deg">Zn</span></div>
         </div>
-        <p class="rock-cap" id="rock-cap" aria-live="polite">Scroll right to break down one piece of slag</p>
+        <p class="rock-cap" id="rock-cap" aria-live="polite">Click to break down one piece of slag</p>
       </div>
       <div class="steps-col">
-      <div class="htrack" id="rock-track" tabindex="0" aria-label="What slag is made of. Scroll sideways or use the arrows.">
-      <div class="step intro"><div class="step-card"><p class="step-k"><span>One piece of slag</span></p><h3>What's inside?</h3><p>Slag from other parts of the world is distinctly different. Scroll right to see what this uniquely Keweenaw, man-made rock is made of, starting with the harmless parts.</p></div></div>
+      <div class="htrack" id="rock-track" tabindex="0" aria-label="What slag is made of. Click or use the arrow keys to go through it.">
+      <div class="step intro"><div class="step-card"><p class="step-k"><span>One piece of slag</span></p><h3>What's inside?</h3><p>Slag from other parts of the world is distinctly different. Click through to see what this uniquely Keweenaw, man-made rock is made of, starting with the harmless parts.</p></div></div>
       <div class="step" data-i="0"><div class="step-card">
         <p class="step-k"><span class="step-sym">Si</span><span>Most of the rock</span><span class="step-tag">Mostly harmless</span></p>
         <h3>Silica</h3><p>The bulk of slag is silica, the same stuff glass is made of. It gives slag its sharp, glossy, glassy look, and on its own it is largely harmless to people, fish and plants.</p></div></div>
@@ -717,7 +717,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="step-k"><span class="step-sym">Zn</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
         <h3>Zinc</h3><p>Zinc is needed in the human diet, but in excess it stops plant growth and harms fish.</p></div></div>
       </div>
-      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Scroll right &rarr;</span></div>
+      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Click the card or &rarr; to continue</span></div>
       </div>
     </div>
 
@@ -1520,19 +1520,18 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     dots.forEach(function(d,n){ d.classList.toggle('on',n<=k); });
     orbs.forEach(function(o){ var i=+o.getAttribute('data-i'); o.classList.toggle('on',i<=idx); o.classList.toggle('now',i===idx); });
     var h=best.querySelector('h3'), t=best.querySelector('.turn-t');
-    cap.textContent = h&&best.classList.contains('intro') ? 'Scroll right to break down one piece of slag' : (h ? h.textContent : (t ? 'Now the toxic metals' : ''));
+    cap.textContent = h&&best.classList.contains('intro') ? 'Click to break down one piece of slag' : (h ? h.textContent : (t ? 'Now the toxic metals' : ''));
   }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
-  function go(d){ track.scrollBy({left:d*track.clientWidth,behavior:still?'auto':'smooth'}); }
+  function go(d){ goTo(cur()+d); }
   prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){go(1)});
-  /* a mouse wheel over the section turns the cards; at either end the page scrolls on as normal */
-  var wheelLock=0;
-  sc.addEventListener('wheel',function(e){
-    if(Math.abs(e.deltaX)>Math.abs(e.deltaY)||e.ctrlKey) return;
-    var max=track.scrollWidth-track.clientWidth, dir=e.deltaY>0?1:-1;
-    if((dir>0&&track.scrollLeft>=max-4)||(dir<0&&track.scrollLeft<=4)) return;
-    e.preventDefault(); var now=Date.now(); if(now<wheelLock) return; wheelLock=now+450; go(dir);
-  },{passive:false});
+  /* click based: the card, the arrows, the dots or the arrow keys move through the steps */
+  function cur(){ return Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); }
+  function goTo(n){ n=Math.max(0,Math.min(steps.length-1,n)); track.scrollTo({left:n*track.clientWidth,behavior:still?'auto':'smooth'}); }
+  track.addEventListener('click',function(e){ if(e.target.closest('a')) return; goTo(cur()+1); });
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();goTo(cur()+1)} else if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur()-1)} });
+  dots.forEach(function(d,n){ d.addEventListener('click',function(){goTo(n)}); });
+  window.addEventListener('resize',function(){ track.style.scrollBehavior='auto'; track.scrollLeft=(last?steps.indexOf(last):0)*track.clientWidth; track.style.scrollBehavior=''; });
   track.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); update();
 })();
 (function(){
