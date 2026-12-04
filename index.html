@@ -348,7 +348,8 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
 .orb.bad.now{background:var(--danger);border-color:var(--danger);color:#fff}
 .rock-cap{font:500 .78rem/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
 .steps-col{min-width:0;display:flex;flex-direction:column;gap:.9rem}
-.htrack{display:flex;overflow:hidden;scroll-behavior:smooth;gap:0;outline-offset:4px;cursor:pointer}
+.htrack{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scroll-behavior:smooth;scrollbar-width:thin;gap:0;outline-offset:4px;cursor:pointer;padding-bottom:.4rem}
+.step{scroll-snap-align:start}
 .step{flex:0 0 100%;scroll-snap-align:start;display:flex;align-items:center;min-height:clamp(260px,42vh,400px);padding-right:1rem;box-sizing:border-box}
 .hnav{display:flex;align-items:center;gap:.6rem}
 .hnav button{width:3rem;height:3rem;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 1.1rem/1 var(--display);cursor:pointer;display:grid;place-items:center}
@@ -689,7 +690,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="rock-cap" id="rock-cap" aria-live="polite">Click to break down one piece of slag</p>
       </div>
       <div class="steps-col">
-      <div class="htrack" id="rock-track" tabindex="0" aria-label="What slag is made of. Click or use the arrow keys to go through it.">
+      <div class="htrack" id="rock-track" tabindex="0" aria-label="What slag is made of. Click, swipe sideways or use the arrow keys to go through it.">
       <div class="step intro"><div class="step-card"><p class="step-k"><span>One piece of slag</span></p><h3>What's inside?</h3><p>Slag from other parts of the world is distinctly different. Click through to see what this uniquely Keweenaw, man-made rock is made of, starting with the harmless parts.</p></div></div>
       <div class="step" data-i="0"><div class="step-card">
         <p class="step-k"><span class="step-sym">Si</span><span>Most of the rock</span><span class="step-tag">Mostly harmless</span></p>
@@ -717,7 +718,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="step-k"><span class="step-sym">Zn</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
         <h3>Zinc</h3><p>Zinc is needed in the human diet, but in excess it stops plant growth and harms fish.</p></div></div>
       </div>
-      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Click the card or &rarr; to continue</span></div>
+      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Click or swipe sideways</span></div>
       </div>
     </div>
 
