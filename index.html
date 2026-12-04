@@ -6,9 +6,9 @@
 <title>Quincy Beach</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="The Quincy smelter slag fields sit on the Portage waterfront in Houghton County. Learn why the slag is a problem, how it got there, and a plan to sell it off and build a beach.">
-<link rel="icon" type="image/png" sizes="32x32" href="quincy-beach-site/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="quincy-beach-site/favicon-192.png">
-<link rel="apple-touch-icon" href="quincy-beach-site/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="images/favicon-192.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://buildqunicybeach.org/">
 <link rel="canonical" href="https://buildqunicybeach.org/">
@@ -334,7 +334,7 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
 }
 
 /* scrolling rock */
-.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);margin-top:3rem;align-items:center}
+.scrolly{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(1.5rem,4vw,4rem);margin-top:1.5rem;align-items:center}
 .rock-col{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;min-width:0}
 .rock-stage{--stage:min(440px,40vw);position:relative;width:var(--stage);max-width:100%;aspect-ratio:1}
 .rock-stage::before{content:"";position:absolute;inset:14%;border-radius:50%;border:1px dashed var(--line)}
@@ -359,6 +359,9 @@ figcaption{font-size:.85rem;color:var(--muted);margin-top:.6rem;line-height:1.45
 .hdots i{width:10px;height:10px;border-radius:50%;background:var(--line);cursor:pointer}
 .hdots i.on{background:var(--ink)}
 .hdots i.bad.on{background:var(--danger)}
+.rock-call{margin:3rem 0 0;font:800 clamp(1.8rem,4.4vw,3.2rem)/1.08 var(--display);color:var(--ink);text-wrap:balance;letter-spacing:-.01em}
+.scrolly{cursor:pointer}
+#metals-head{scroll-margin-top:5rem}
 .hhint{font:500 .74rem/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-left:auto}
 .step-card{background:var(--surface);border:1px solid var(--line);padding:1.4rem 1.5rem 1.5rem;display:flex;flex-direction:column;gap:.6rem;max-width:30rem}
 .step.now .step-card{opacity:1}
@@ -591,7 +594,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 </nav>
 
 <header class="hero" id="top">
-  <img src="quincy-beach-site/houghton-fall-smelter.jpg" alt="Downtown Houghton in fall, seen across the Portage from the Quincy smelter, with the dark slag pile in the foreground">
+  <img src="images/houghton-fall-smelter.jpg" alt="Downtown Houghton in fall, seen across the Portage from the Quincy smelter, with the dark slag pile in the foreground">
   <div class="copy">
     <div class="wrap">
       <p class="eyebrow">Houghton County, Michigan · Keweenaw Waterway</p>
@@ -620,8 +623,8 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     </div>
     <figure style="margin:0">
       <div class="compare" id="compare">
-        <img src="quincy-beach-site/view-today.jpg" alt="The Quincy site today: weedy fields and slag beside the Portage, with Houghton across the water">
-        <img class="after" src="quincy-beach-site/view-concept.jpg" alt="Concept image of the same view with a sand beach, paths and trees along the water">
+        <img src="images/view-today.jpg" alt="The Quincy site today: weedy fields and slag beside the Portage, with Houghton across the water">
+        <img class="after" src="images/view-concept.jpg" alt="Concept image of the same view with a sand beach, paths and trees along the water">
         <span class="tag l">Today</span><span class="tag r">Concept</span>
         <div class="handle" aria-hidden="true"></div>
         <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Compare today with the concept">
@@ -630,8 +633,8 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     </figure>
     <figure style="margin:2.5rem 0 0">
       <div class="compare aerial" id="compare2">
-        <img src="quincy-beach-site/aerial-today.jpg" alt="Aerial view of the Quincy smelter site today, with dark slag fields along the Portage">
-        <img class="after" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the same site with two sand beaches, a park, paths and wildflowers where the slag is now">
+        <img src="images/aerial-today.jpg" alt="Aerial view of the Quincy smelter site today, with dark slag fields along the Portage">
+        <img class="after" src="images/aerial-concept.jpg" alt="Concept aerial of the same site with two sand beaches, a park, paths and wildflowers where the slag is now">
         <span class="tag l">Today</span><span class="tag r">Concept</span>
         <div class="handle" aria-hidden="true"></div>
         <input type="range" id="compare2-range" min="0" max="100" value="50" aria-label="Compare the site from above today with the concept">
@@ -673,18 +676,19 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     </div>
 
     <figure class="pile" aria-label="A slag pile and a single slag rock">
-      <img class="pile-img" src="quincy-beach-site/slag-pile.jpg" alt="The long black slag pile beside the Quincy smelter, with Hancock behind it">
+      <img class="pile-img" src="images/slag-pile.jpg" alt="The long black slag pile beside the Quincy smelter, with Hancock behind it">
       <div class="pile-arrow" aria-hidden="true">
         <svg viewBox="0 0 200 80" preserveAspectRatio="none"><path d="M4 60 C 60 10, 130 10, 186 40" /><path d="M172 26 L188 41 L168 48" /></svg>
       </div>
       <p class="pile-label">The slag piles are made up of <strong>millions of these.</strong></p>
-      <div class="pile-rock"><img src="quincy-beach-site/slag-rock.webp" alt="A single fist-sized piece of black, glassy copper slag"></div>
+      <div class="pile-rock"><img src="images/slag-rock.webp" alt="A single fist-sized piece of black, glassy copper slag"></div>
     </figure>
 
+    <p class="rock-call" id="rock-call">Click to learn what makes up the slag</p>
     <div class="scrolly" id="rock-scrolly">
       <div class="rock-col">
         <div class="rock-stage" id="rock-stage" data-model="">
-          <div class="rock-spin" id="rock-spin"><img src="quincy-beach-site/slag-rock.webp" alt="" aria-hidden="true"></div>
+          <div class="rock-spin" id="rock-spin"><img src="images/slag-rock.webp" alt="" aria-hidden="true"></div>
           <div class="orbs" aria-hidden="true"><span class="orb" data-i="0" style="--a:-90.0deg">Si</span><span class="orb" data-i="1" style="--a:-45.0deg">C</span><span class="orb" data-i="2" style="--a:0.0deg">Fe</span><span class="orb bad" data-i="3" style="--a:45.0deg">Cu</span><span class="orb bad" data-i="4" style="--a:90.0deg">Pb</span><span class="orb bad" data-i="5" style="--a:135.0deg">As</span><span class="orb bad" data-i="6" style="--a:180.0deg">Cd</span><span class="orb bad" data-i="7" style="--a:225.0deg">Zn</span></div>
         </div>
         <p class="rock-cap" id="rock-cap" aria-live="polite">Click to break down one piece of slag</p>
@@ -718,12 +722,12 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="step-k"><span class="step-sym">Zn</span><span>Trace amounts</span><span class="step-tag">Toxic</span></p>
         <h3>Zinc</h3><p>Zinc is needed in the human diet, but in excess it stops plant growth and harms fish.</p></div></div>
       </div>
-      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Click or swipe sideways</span></div>
+      <div class="hnav"><button type="button" id="rock-prev" aria-label="Previous">&larr;</button><button type="button" id="rock-next" aria-label="Next">&rarr;</button><span class="hdots" id="rock-dots" aria-hidden="true"></span><span class="hhint">Click anywhere to continue</span></div>
       </div>
     </div>
 
     <div class="col stack" style="margin-top:3rem">
-      <h3>Slag is Full of Dangerous and Deadly Metals</h3>
+      <h3 id="metals-head">Slag is Full of Dangerous and Deadly Metals</h3>
       <p>Some metals, like copper and zinc, are needed in tiny amounts. Others are harmful at almost any level. These are the EPA drinking water limits for the metals found in the slag, with the health effects linked to long-term exposure.</p>
     </div>
 
@@ -791,7 +795,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p>The Keweenaw's brutally long freeze-and-thaw seasons crack the slag apart, much as they break up our roads and the foundations of our 100+ year old homes. Oddly, after rain, people have noticed plants near the slag field turning brown and dying rather than thriving.</p>
       </div>
       <figure style="margin:0">
-        <img src="quincy-beach-site/slag-field-pooling.jpg" alt="Standing water pooled on the slag field with weeds and dead grass, the Portage behind">
+        <img src="images/slag-field-pooling.jpg" alt="Standing water pooled on the slag field with weeds and dead grass, the Portage behind">
         <figcaption>Runoff pooling on the slag field beside the Portage.</figcaption>
       </figure>
     </div>
@@ -1017,7 +1021,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     </div>
     <div class="split">
       <figure style="margin:0">
-        <img src="quincy-beach-site/portage-overlook.jpg" alt="The Portage waterway and lift bridge between Houghton and Hancock in fall, seen from the hills" loading="lazy">
+        <img src="images/portage-overlook.jpg" alt="The Portage waterway and lift bridge between Houghton and Hancock in fall, seen from the hills" loading="lazy">
         <figcaption>The Portage between Houghton and Hancock in fall. Taken from atop the old Quincy Mine rail line near the current Mont Ripley Ski Area</figcaption>
       </figure>
       <div class="stack">
@@ -1082,7 +1086,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 <section id="history" class="has-hero">
   <div class="wrap">
     <div class="park-hero hist-hero">
-      <img class="park-bg" src="quincy-beach-site/quincy-smelter-1906.jpg" alt="Black and white photo of the Quincy smelter on the Portage waterfront in 1906, smoke rising from its stacks" loading="lazy">
+      <img class="park-bg" src="images/quincy-smelter-1906.jpg" alt="Black and white photo of the Quincy smelter on the Portage waterfront in 1906, smoke rising from its stacks" loading="lazy">
       <div class="park-panel">
         <h2>A century of copper</h2>
         <p class="park-lead">Houghton was America's first mining boom town, and copper was king from the 1890s to the 1930s. The Quincy Smelting Works, on the Hancock side of the Portage below Mont Ripley, smelted billions of pounds of it and loaded freighters from its own docks.</p>
@@ -1098,11 +1102,11 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <ol class="timeline">
       <li class="tl">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-0"><span class="yr">1898</span><p>The Quincy smelter opens to meet booming demand for Keweenaw copper.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-0"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/quincy-smelter-1906.jpg" alt="The Quincy smelter in 1906" loading="lazy"><figcaption>The Quincy smelter in 1906. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">Before 1898</p><ul><li>Houghton is platted in 1854. The Keweenaw Waterway opens to ships in 1873, and the railroad reaches Houghton in 1883.</li><li>The Michigan College of Mines, now Michigan Tech, is founded in 1885.</li><li>For decades the Quincy Mining Company ships its ore to other companies&#x27; smelters. It builds its own to control quality and cost.</li><li>Construction starts in May 1898 on old stamp sands beside the Portage. The first furnace fires on December 1, 1898. Cost: $146,617.</li><li>Houghton&#x27;s population in 1900: 3,359.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-0"><div class="tl-inner"><figure class="tl-fig"><img src="images/quincy-smelter-1906.jpg" alt="The Quincy smelter in 1906" loading="lazy"><figcaption>The Quincy smelter in 1906. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">Before 1898</p><ul><li>Houghton is platted in 1854. The Keweenaw Waterway opens to ships in 1873, and the railroad reaches Houghton in 1883.</li><li>The Michigan College of Mines, now Michigan Tech, is founded in 1885.</li><li>For decades the Quincy Mining Company ships its ore to other companies&#x27; smelters. It builds its own to control quality and cost.</li><li>Construction starts in May 1898 on old stamp sands beside the Portage. The first furnace fires on December 1, 1898. Cost: $146,617.</li><li>Houghton&#x27;s population in 1900: 3,359.</li></ul></div></div></div>
       </li>
       <li class="tl">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-1"><span class="yr">1931</span><p>The smelter closes.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-1"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/copper-dock-archives.jpg" alt="Copper ingots stacked on the Quincy smelter dock" loading="lazy"><figcaption>Copper ingots stacked on the Quincy smelter dock. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">1898 to 1931</p><ul><li>Quincy&#x27;s workforce grows from 450 in 1887 to over 1,700 by 1905. In 1905 the smelter has the lowest smelting cost in the district, $5.25 a ton.</li><li>Production peaks from 1909 to 1911. Houghton reaches 5,113 people in 1910.</li><li>The 1913–14 Copper Country strike shuts down the district. On Christmas Eve 1913, 73 people, 60 of them children, die in the Italian Hall disaster in Calumet.</li><li>World War I brings Quincy its biggest dividends in 1916–17, with copper averaging almost 29¢ a pound in 1917.</li><li>Prices crash after the war, from 18¢ in 1929 to 8¢ in 1931. The smelter shuts on September 22, 1931. Houghton is down to 3,757 people by 1930.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-1"><div class="tl-inner"><figure class="tl-fig"><img src="images/copper-dock-archives.jpg" alt="Copper ingots stacked on the Quincy smelter dock" loading="lazy"><figcaption>Copper ingots stacked on the Quincy smelter dock. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">1898 to 1931</p><ul><li>Quincy&#x27;s workforce grows from 450 in 1887 to over 1,700 by 1905. In 1905 the smelter has the lowest smelting cost in the district, $5.25 a ton.</li><li>Production peaks from 1909 to 1911. Houghton reaches 5,113 people in 1910.</li><li>The 1913–14 Copper Country strike shuts down the district. On Christmas Eve 1913, 73 people, 60 of them children, die in the Italian Hall disaster in Calumet.</li><li>World War I brings Quincy its biggest dividends in 1916–17, with copper averaging almost 29¢ a pound in 1917.</li><li>Prices crash after the war, from 18¢ in 1929 to 8¢ in 1931. The smelter shuts on September 22, 1931. Houghton is down to 3,757 people by 1930.</li></ul></div></div></div>
       </li>
       <li class="tl no-img">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-2"><span class="yr">1948</span><p>It reopens for another two decades of smelting.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
@@ -1110,7 +1114,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </li>
       <li class="tl">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-3"><span class="yr">1971</span><p>The smelter closes for good. The slag piles are left where they are.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-3"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/smelter-trestle-archives.jpg" alt="The slag trestle and pile, documented by the Historic American Engineering Record" loading="lazy"><figcaption>The slag trestle and pile, documented by the Historic American Engineering Record. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">1948 to 1971</p><ul><li>Reclamation is interrupted in January 1956, when a dredge is lost in a storm.</li><li>The stamp sands run out in 1967. Reclamation recovered about 50,000 tons of copper, compared with 424,000 tons the mine produced through 1945.</li><li>From 1968 one furnace melts scrap copper using natural gas.</li><li>In 1971 the smelter is abandoned after new Michigan environmental rules. The company locks the doors and leaves the buildings and slag in place.</li><li>Houghton grows to 6,067 people in 1970, the year it becomes a city.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-3"><div class="tl-inner"><figure class="tl-fig"><img src="images/smelter-trestle-archives.jpg" alt="The slag trestle and pile, documented by the Historic American Engineering Record" loading="lazy"><figcaption>The slag trestle and pile, documented by the Historic American Engineering Record. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">1948 to 1971</p><ul><li>Reclamation is interrupted in January 1956, when a dredge is lost in a storm.</li><li>The stamp sands run out in 1967. Reclamation recovered about 50,000 tons of copper, compared with 424,000 tons the mine produced through 1945.</li><li>From 1968 one furnace melts scrap copper using natural gas.</li><li>In 1971 the smelter is abandoned after new Michigan environmental rules. The company locks the doors and leaves the buildings and slag in place.</li><li>Houghton grows to 6,067 people in 1970, the year it becomes a city.</li></ul></div></div></div>
       </li>
       <li class="tl key no-img">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-4"><span class="yr">1986</span><p>The EPA lists the Torch Lake Superfund site, which includes the Quincy smelter area.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
@@ -1122,11 +1126,11 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </li>
       <li class="tl">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-6"><span class="yr">2008</span><p>The remaining asbestos is removed, failing buildings are taken down, and a fence goes up around the ruins.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-6"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/smelter-waterfront.jpg" alt="The smelter from the Portage in the mid-2000s." loading="lazy"><figcaption>The smelter from the Portage in the mid-2000s.</figcaption></figure><div class="tl-facts"><p class="eyebrow">2004 to 2008</p><ul><li>In 2007, at the urging of Senator Carl Levin, work begins to save the smelter buildings.</li><li>By 2008 the asbestos is gone, two smokestacks are repaired, and a chain-link fence surrounds the ruins.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-6"><div class="tl-inner"><figure class="tl-fig"><img src="images/smelter-waterfront.jpg" alt="The smelter from the Portage in the mid-2000s." loading="lazy"><figcaption>The smelter from the Portage in the mid-2000s.</figcaption></figure><div class="tl-facts"><p class="eyebrow">2004 to 2008</p><ul><li>In 2007, at the urging of Senator Carl Levin, work begins to save the smelter buildings.</li><li>By 2008 the asbestos is gone, two smokestacks are repaired, and a chain-link fence surrounds the ruins.</li></ul></div></div></div>
       </li>
       <li class="tl key">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-7"><span class="yr">2013</span><p>The EPA removes the smelter area from the Superfund list. The slag is left untouched.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-7"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/smelter-aerial-archives.jpg" alt="Aerial view of the smelter and the two slag piles" loading="lazy"><figcaption>Aerial view of the smelter and the two slag piles. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">2008 to 2013</p><ul><li>The EPA&#x27;s August 2013 rule takes the area off the Superfund list.</li><li>The land is restricted so no homes can be built on it because of the slag.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-7"><div class="tl-inner"><figure class="tl-fig"><img src="images/smelter-aerial-archives.jpg" alt="Aerial view of the smelter and the two slag piles" loading="lazy"><figcaption>Aerial view of the smelter and the two slag piles. Michigan Tech Archives.</figcaption></figure><div class="tl-facts"><p class="eyebrow">2008 to 2013</p><ul><li>The EPA&#x27;s August 2013 rule takes the area off the Superfund list.</li><li>The land is restricted so no homes can be built on it because of the slag.</li></ul></div></div></div>
       </li>
       <li class="tl no-img">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-8"><span class="yr">2014</span><p>The Keweenaw National Historical Park Advisory Commission buys the smelter.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
@@ -1138,7 +1142,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </li>
       <li class="tl">
         <button class="tl-head" type="button" aria-expanded="false" aria-controls="tl-10"><span class="yr">Today</span><p>The slag fields are used as overflow parking for Mont Ripley and are otherwise barren weeds.</p><span class="tl-more-ic" aria-hidden="true">+</span></button>
-        <div class="tl-more" id="tl-10"><div class="tl-inner"><figure class="tl-fig"><img src="quincy-beach-site/view-today.jpg" alt="The slag fields today, from the hill above US-41." loading="lazy"><figcaption>The slag fields today, from the hill above US-41.</figcaption></figure><div class="tl-facts"><p class="eyebrow">Since 2016</p><ul><li>Houghton has 8,386 people as of 2020.</li><li>The slag piles, up to 20 feet tall, still sit on the Portage beside the smelter.</li></ul></div></div></div>
+        <div class="tl-more" id="tl-10"><div class="tl-inner"><figure class="tl-fig"><img src="images/view-today.jpg" alt="The slag fields today, from the hill above US-41." loading="lazy"><figcaption>The slag fields today, from the hill above US-41.</figcaption></figure><div class="tl-facts"><p class="eyebrow">Since 2016</p><ul><li>Houghton has 8,386 people as of 2020.</li><li>The slag piles, up to 20 feet tall, still sit on the Portage beside the smelter.</li></ul></div></div></div>
       </li>
     </ol>
     </div></div>
@@ -1183,7 +1187,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p>Decades of freeze and thaw have weathered that slag since. The EPA and EGLE have said they want more chances to reclaim polluted land, and new testing could show the Quincy slag deserves a second look.</p>
       </div>
       <figure style="margin:0">
-        <img src="quincy-beach-site/slag-pile-roadside.jpg" alt="A long black slag pile beside the road, with the Quincy smelter and its stack and Houghton beyond">
+        <img src="images/slag-pile-roadside.jpg" alt="A long black slag pile beside the road, with the Quincy smelter and its stack and Houghton beyond">
         <figcaption>The slag pile beside the smelter, from the road above.</figcaption>
       </figure>
     </div>
@@ -1260,7 +1264,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <p class="small muted col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. The copper price is the live spot price when it can be loaded, and otherwise the COMEX spot price from November 23, 2026.</p>
 
     <div class="park-hero">
-      <img class="park-bg" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
+      <img class="park-bg" src="images/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
       <div class="park-panel">
         <h2>What the park could hold</h2>
         <p class="park-lead">A pristine beach on a protected bay, with the best view of Houghton, and room for much more. Below are our ideas alongside ideas sent in by people from the community.</p>
@@ -1401,7 +1405,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         </div>
       </div>
       <figure class="share-card">
-        <img src="quincy-beach-site/sharescreen.jpg" alt="Link preview: Quincy Beach, from smelter slag to a public beach on the Portage, with a drawing of the old smelter" width="1200" height="630" loading="lazy">
+        <img src="images/sharescreen.jpg" alt="Link preview: Quincy Beach, from smelter slag to a public beach on the Portage, with a drawing of the old smelter" width="1200" height="630" loading="lazy">
         <figcaption></figcaption>
       </figure>
     </div>
@@ -1498,7 +1502,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   if(!sc||!spin) return;
   var steps=[].slice.call(sc.querySelectorAll('.step')), orbs=[].slice.call(sc.querySelectorAll('.orb'));
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches, mv=null, ticking=false, last=null;
-  /* Drop-in 3D: set data-model="quincy-beach-site/slag-rock.glb" on #rock-stage and the photo is swapped for a real model. */
+  /* Drop-in 3D: set data-model="images/slag-rock.glb" on #rock-stage and the photo is swapped for a real model. */
   var model=stage.getAttribute('data-model');
   if(model){
     var sTag=document.createElement('script'); sTag.type='module'; sTag.src='https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js'; document.head.appendChild(sTag);
@@ -1510,11 +1514,9 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
   function update(){
     ticking=false;
     var max=Math.max(1,track.scrollWidth-track.clientWidth), p=Math.min(1,Math.max(0,track.scrollLeft/max));
-    var deg=still?0:p*540;
-    if(mv){ mv.setAttribute('camera-orbit', deg+'deg 75deg auto'); }
-    else { spin.style.transform='rotate('+deg.toFixed(1)+'deg) scale('+(1+0.06*Math.sin(p*Math.PI)).toFixed(3)+')'; }
+    tDeg=still?0:p*540; tP=p; if(!spinRaf) spinRaf=requestAnimationFrame(spinStep);
     var k=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); k=Math.max(0,Math.min(steps.length-1,k));
-    prev.disabled=track.scrollLeft<4; next.disabled=track.scrollLeft>max-4;
+    prev.disabled=track.scrollLeft<4; next.setAttribute('aria-label',track.scrollLeft>max-4?'Continue to the next section':'Next');
     var best=steps[k]; if(best===last) return; last=best;
     var idx=parseFloat(best.getAttribute('data-i')||'-1');
     steps.forEach(function(st){ st.classList.toggle('now',st===best); });
@@ -1523,14 +1525,20 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     var h=best.querySelector('h3'), t=best.querySelector('.turn-t');
     cap.textContent = h&&best.classList.contains('intro') ? 'Click to break down one piece of slag' : (h ? h.textContent : (t ? 'Now the toxic metals' : ''));
   }
+  var tDeg=0, cDeg=0, tP=0, cP=0, spinRaf=null;
+  function spinStep(){ spinRaf=null; cDeg+=(tDeg-cDeg)*.07; cP+=(tP-cP)*.07; if(Math.abs(tDeg-cDeg)<.05){cDeg=tDeg;cP=tP;}
+    if(mv){ mv.setAttribute('camera-orbit', cDeg.toFixed(2)+'deg 75deg auto'); }
+    else { spin.style.transform='rotate('+cDeg.toFixed(2)+'deg) scale('+(1+0.06*Math.sin(cP*Math.PI)).toFixed(4)+')'; }
+    if(cDeg!==tDeg) spinRaf=requestAnimationFrame(spinStep); }
   function onScroll(){ if(!ticking){ ticking=true; requestAnimationFrame(update); } }
   function go(d){ goTo(cur()+d); }
-  prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){go(1)});
+  prev.addEventListener('click',function(){go(-1)}); next.addEventListener('click',function(){advance()});
   /* click based: the card, the arrows, the dots or the arrow keys move through the steps */
   function cur(){ return Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); }
   function goTo(n){ n=Math.max(0,Math.min(steps.length-1,n)); track.scrollTo({left:n*track.clientWidth,behavior:still?'auto':'smooth'}); }
-  track.addEventListener('click',function(e){ if(e.target.closest('a')) return; goTo(cur()+1); });
-  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();goTo(cur()+1)} else if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur()-1)} });
+  sc.addEventListener('click',function(e){ if(e.target.closest('a,button,.hdots')) return; advance(); });
+  function advance(){ var n=cur(); if(n>=steps.length-1){ var nx=document.getElementById('metals-head'); if(nx) nx.scrollIntoView({behavior:still?'auto':'smooth',block:'start'}); } else goTo(n+1); }
+  track.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){e.preventDefault();advance()} else if(e.key==='ArrowLeft'){e.preventDefault();goTo(cur()-1)} });
   dots.forEach(function(d,n){ d.addEventListener('click',function(){goTo(n)}); });
   window.addEventListener('resize',function(){ track.style.scrollBehavior='auto'; track.scrollLeft=(last?steps.indexOf(last):0)*track.clientWidth; track.style.scrollBehavior=''; });
   track.addEventListener('scroll',onScroll,{passive:true}); window.addEventListener('resize',onScroll); update();
