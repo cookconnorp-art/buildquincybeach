@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://quincybeach.org/quincy-beach-site/sharescreen.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&family=Libre+Franklin:wght@500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
 /* Layout: one long scroll, full-bleed photo bands alternating with a 68ch reading column; the slag's own elements (Cu, Pb, As, Cd, Zn) appear as periodic-table tiles. */
 :root{
@@ -37,9 +37,11 @@
   --danger:#9c2f1e;
   --tile-bg:#16201d; --tile-fg:#eef2f0;
   --hero-fg:#ffffff;
-  --display:"Montserrat", "Gotham", "Helvetica Neue", Arial, sans-serif;
-  --body:"Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --mono:"Montserrat", "Helvetica Neue", Arial, sans-serif;
+  /* fonts: title option 11 (Space Grotesk), headings + text option 11 (Libre Franklin + Libre Baskerville). Previous: Montserrat + Public Sans */
+  --title:"Space Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --display:"Libre Franklin", "Helvetica Neue", Arial, sans-serif;
+  --body:"Libre Baskerville", Georgia, "Times New Roman", serif;
+  --mono:"Libre Franklin", "Helvetica Neue", Arial, sans-serif;
   --gutter-l:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
 }
@@ -82,7 +84,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .nav .wrap{display:flex;align-items:center;gap:1.2rem;padding-block:.7rem}
 .nav ul{overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto;-webkit-mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent);mask:linear-gradient(90deg,transparent,#000 14px,#000 calc(100% - 14px),transparent)}
 .nav ul::-webkit-scrollbar{display:none}
-.nav .brand{flex:none;font:800 1.15rem/1 var(--display);letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav .brand{flex:none;font:700 1.2rem/1 var(--title);letter-spacing:-.02em;color:var(--ink);text-decoration:none;white-space:nowrap}
 .nav ul{display:flex;gap:.35rem;list-style:none;margin:0 0 0 auto;padding:0}
 .nav ul a{display:block;font:600 .78rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;padding:.5rem .65rem;border:1.5px solid transparent;border-radius:6px;transition:color .25s,border-color .25s,background .25s}
 .nav ul a:hover{color:var(--ink)}
@@ -95,7 +97,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,12,.15) 0%,rgba(10,14,12,.25) 40%,rgba(10,14,12,.82) 100%)}
 .hero .copy{grid-area:1/1;align-self:center;position:relative;z-index:1;padding-top:clamp(4.5rem,9vh,6rem);padding-bottom:clamp(2.5rem,6vh,4rem)}
 section[id],header[id]{scroll-margin-top:3.5rem}
-.hero h1{font-size:clamp(3.2rem,11vw,7.5rem);font-weight:800;line-height:.95;letter-spacing:-.03em}
+.hero h1{font-family:var(--title);font-size:clamp(3.2rem,11vw,7.5rem);font-weight:700;line-height:.95;letter-spacing:-.03em}
 .hero h1 span{display:block;color:#f0c98d}
 .hero h1{text-shadow:0 0 18px rgba(255,236,200,.35),0 0 42px rgba(240,201,141,.22);animation:h1glow 4.5s ease-in-out infinite alternate}
 .hero h1 span{text-shadow:0 0 16px rgba(240,201,141,.55),0 0 40px rgba(240,180,100,.35)}
@@ -113,7 +115,8 @@ section[id],header[id]{scroll-margin-top:3.5rem}
 .fact{padding:1.4rem 1.2rem;border-right:1px solid var(--line);min-width:0}
 .fact:last-child{border-right:0}
 .fact-pre{display:block;font-size:.5em;font-weight:600;letter-spacing:0;margin-bottom:.25rem}
-.fact b{display:block;font:800 clamp(1.45rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--verdigris);font-variant-numeric:tabular-nums}
+.fact b{display:block;font:800 clamp(1.45rem,3vw,2.1rem)/1.1 var(--display);letter-spacing:-.02em;overflow-wrap:anywhere;color:var(--verdigris)}
+@media (max-width:560px){.fact b{font-size:1.18rem}}
 .fact span{display:block;margin-top:.45rem;font-size:.88rem;color:var(--muted);line-height:1.4}
 @media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
 
