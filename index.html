@@ -664,7 +664,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 .hD + section{border-top:0;padding-top:clamp(1.5rem,4vw,2.5rem)}
 
 /* plain hero, text at the bottom, flowing straight into the full-width 3D map */
-.hero.hS{min-height:calc(100svh - var(--navh,52px));background:#1a211e}
+.hero.hS{min-height:clamp(420px,62vh,620px);background:#1a211e}
 .hero.hS::after{background:linear-gradient(180deg,rgba(10,14,12,.12) 0%,rgba(10,14,12,.2) 40%,rgba(26,33,30,.85) 82%,#1a211e 100%)}
 .hS .copy{align-self:end;padding-top:0;padding-bottom:clamp(2rem,6vh,3.5rem)}
 .hS + section#site-3d{border-top:0;padding-top:0}
@@ -676,6 +676,11 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 .cmp-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.2rem;align-items:start}
 .cmp-pair .compare{aspect-ratio:3/2}
 @media (max-width:760px){.cmp-pair{grid-template-columns:minmax(0,1fr)}}
+
+/* clicking the slag never highlights text */
+#rock-scrolly,#problem .pile,.rock-call,#problem .tiles{-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.fine,#site-3d .map-fine{font-size:.55rem!important;line-height:1.35;opacity:.65;max-width:80ch}
+#site-3d .map-fine{margin-top:1rem}
 </style>
 </head>
 <body>
@@ -892,10 +897,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="map3d-text">
     <div class="col stack">
       <h2>The slag fields in 3D</h2>
-      <p class="lede">Aerial imagery draped over real elevation data for the Quincy smelter and its slag fields, with Houghton across the water. The slag piles are shaded in black, the federally protected waterway is blue, and the dashed copper line marks the project area. Zoom in and out to see how close you are to the smelter.</p>
+      <p class="lede">The Quincy smelter and its slag piles, sitting right on the water across from Houghton. Drag to look around.</p>
     </div>
     </div>
-    <p class="small muted" style="margin-top:.6rem">Imagery: USGS The National Map (public domain). Elevation: AWS Terrain Tiles from USGS 3DEP. Heights are exaggerated 1.15× to make the terrain easier to read. Slag weights are this project's rough estimates from aerial measurements. The waterway outline is traced from the same elevation data.</p>
+    <p class="muted map-fine">Imagery: USGS The National Map (public domain). Elevation: AWS Terrain Tiles from USGS 3DEP. Heights are exaggerated 1.15× to make the terrain easier to read. Slag weights are this project's rough estimates from aerial measurements. The waterway outline is traced from the same elevation data.</p>
   </div>
 </section>
 
@@ -919,7 +924,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <figure style="margin:0">
       <div class="compare aerial" id="compare2">
         <img src="quincy-beach-site/aerial-today.jpg" alt="Aerial view of the Quincy smelter site today, with dark slag fields along the Portage">
-        <img class="after" src="quincy-beach-site/aerial-concept-aligned.jpg" alt="Concept aerial of the same site with two sand beaches, a park, paths and wildflowers where the slag is now">
+        <img class="after" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the same site with two sand beaches, a park, paths and wildflowers where the slag is now">
         <span class="tag l">Today</span><span class="tag r">Concept</span>
         <div class="handle" aria-hidden="true"></div>
         <input type="range" id="compare2-range" min="0" max="100" value="50" aria-label="Compare the site from above today with the concept">
@@ -1047,7 +1052,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       </div>
     </div>
     <p class="small muted" style="margin-top:.7rem"><strong>Hover or tap an element</strong> to see what it does to people, its EPA drinking water limit, and links to the government warning and Wikipedia. Ranges are estimates gathered for this project. The actual content of the Quincy piles has not yet been tested.</p>
-    <p class="small muted" style="margin-top:.4rem">* Under the EPA's 2024 lead rule. The EPA's health goal for lead is zero.</p>
+    <p class="muted fine" style="margin-top:.4rem">* Under the EPA's 2024 lead rule. The EPA's health goal for lead is zero.</p>
 
     <div class="split">
       <div class="stack">
@@ -1524,7 +1529,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         </dl>
       </div>
     </div>
-    <p class="small muted col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. The copper price is the live spot price when it can be loaded, and otherwise the COMEX spot price from November 23, 2026.</p>
+    <p class="muted fine col" style="margin-top:1rem">Slag weight is the midpoint of this project's rough estimate (97 to 185 million pounds), and the error range covers that uncertainty. These are raw metal values, not what a buyer would pay: refining and shipping cost money, and barging the slag about 2,000 miles to a smelter is estimated at $3.8 million. A buyer will also likely pay only a fraction of the copper value to cover shipping and refining. Whatever the copper in the slag is actually worth, the slag itself would probably sell for only around 15&ndash;20% of that. Copper content is a big unknown as well. A Michigan Tech study of the smelter says the slag dumped on the piles held less than 1% copper, while other estimates run 3&ndash;6%. The difference most likely comes from which samples were tested and when that slag was produced, since refining became more efficient in the smelter's later years. The copper price is the live spot price when it can be loaded, and otherwise the COMEX spot price from November 23, 2026.</p>
 
     <div class="park-hero">
       <img class="park-bg" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
@@ -1608,7 +1613,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       <li><b>Waterfront put to use</b><span>Today the site produces no tax revenue, no recreation and no jobs. After the cleanup it does all three.</span></li>
       <li><b>Lower long-term risk</b><span>Cleaning up now heads off the costs of contaminated water, sick fish and lost recreation later.</span></li>
     </ul>
-    <p class="small muted" style="margin-top:1.4rem" id="src-tourism">† Michigan Economic Development Corporation, 2024 visitor spending impact report, as reported by <a href="https://www.mininggazette.com/news/business/2025/10/making-an-impact-2/" target="_blank" rel="noopener">The Daily Mining Gazette</a> and <a href="https://www.wnmufm.org/economy/2025-10-07/tourism-dollars" target="_blank" rel="noopener">WNMU</a>.<br><span id="src-parks">‡ John L. Crompton, <a href="https://college.agrilife.org/rptsweb/wp-content/uploads/sites/21/2020/08/The-impact-of-parks-on-property-values-empirical-evidence-from-the-past-two-decades-in-the-United-States.pdf" target="_blank" rel="noopener">The impact of parks on property values</a>, Texas A&amp;M University.</span></p>
+    <p class="muted fine" style="margin-top:1.4rem" id="src-tourism">† Michigan Economic Development Corporation, 2024 visitor spending impact report, as reported by <a href="https://www.mininggazette.com/news/business/2025/10/making-an-impact-2/" target="_blank" rel="noopener">The Daily Mining Gazette</a> and <a href="https://www.wnmufm.org/economy/2025-10-07/tourism-dollars" target="_blank" rel="noopener">WNMU</a>.<br><span id="src-parks">‡ John L. Crompton, <a href="https://college.agrilife.org/rptsweb/wp-content/uploads/sites/21/2020/08/The-impact-of-parks-on-property-values-empirical-evidence-from-the-past-two-decades-in-the-United-States.pdf" target="_blank" rel="noopener">The impact of parks on property values</a>, Texas A&amp;M University.</span></p>
   </div>
 </section>
 
@@ -1720,7 +1725,7 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Cadmium" target="_blank" rel="noopener">Cadmium</a></li>
         <li>Wikipedia, <a href="https://en.wikipedia.org/wiki/Zinc" target="_blank" rel="noopener">Zinc</a></li>
       </ol>
-      <p class="small muted" style="margin-top:1.2rem">Slag volume, copper content and value figures are this project's own estimates from aerial measurements and will be updated after testing.</p>
+      <p class="muted fine" style="margin-top:1.2rem">Slag volume, copper content and value figures are this project's own estimates from aerial measurements and will be updated after testing.</p>
     </div>
   </div>
 </section>
@@ -2444,5 +2449,7 @@ let t=0;addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(()=>{t=0;f(
 
 <script>{const a=document.getElementById('compare-range'),b=document.getElementById('compare2-range');
 if(a&&b){let busy=false;const link=(src,dst)=>src.addEventListener('input',()=>{if(busy)return;busy=true;dst.value=src.value;dst.dispatchEvent(new Event('input'));busy=false});link(a,b);link(b,a)}}</script>
+
+<script>{const p=document.getElementById('problem');if(p)p.addEventListener('mousedown',e=>{if(e.detail>1&&!e.target.closest('input,textarea,a'))e.preventDefault()})}</script>
 </body>
 </html>
