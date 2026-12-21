@@ -721,22 +721,17 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 @keyframes scrib-wob{30%{rotate:-4deg}60%{rotate:3deg}100%{rotate:0deg}}
 @media (prefers-reduced-motion:reduce){.scrib::after{clip-path:none;transition:none}.park-hero.seen .scrib{animation:none}#idea-wall .fl{transition:none}}
 
-/* idea notes: drop in, drag around, tap to like */
+/* idea notes: drop in and drag around */
 @media (max-width:820px){.nh-d{display:none}}
 .note-hint{margin:.6rem 0 0;font:600 1.15rem/1.2 "Caveat",cursive;color:#f0c98d}
 .park-hero:not(.seen) #idea-wall .fl{opacity:0}
-.park-hero.seen #idea-wall .fl{animation:note-drop .7s cubic-bezier(.3,1.5,.5,1) both,drift var(--d,8s) ease-in-out var(--dl,0s) infinite alternate;animation-delay:calc(var(--k,0) * 90ms),var(--dl,0s)}
+.park-hero.seen #idea-wall .fl.landed{opacity:1}
+.park-hero.seen #idea-wall .fl:not(.landed){animation:note-drop .7s cubic-bezier(.3,1.5,.5,1) both,drift var(--d,8s) ease-in-out var(--dl,0s) infinite alternate;animation-delay:calc(var(--k,0) * 90ms),var(--dl,0s)}
 @keyframes note-drop{from{opacity:0;translate:0 -46px;scale:1.25}to{opacity:1;translate:0 0;scale:1}}
 #idea-wall .fl{user-select:none;-webkit-user-select:none;touch-action:pan-y}
 .cloud.scatter .fl{cursor:grab;touch-action:none}
 #idea-wall .fl.lift{cursor:grabbing;rotate:0deg;scale:1.14;z-index:9;box-shadow:0 4px 4px rgba(0,0,0,.2),0 28px 36px -12px rgba(0,0,0,.65)!important;animation-play-state:paused!important;transition:scale .2s,rotate .2s}
-#idea-wall .fl.liked::after{content:"\2665";position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#d2412f;color:#fff;font:700 13px/1 Arial,sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.4);animation:heart-pop .45s cubic-bezier(.3,1.8,.5,1)}
-@keyframes heart-pop{from{scale:0}to{scale:1}}
-#idea-wall .fl.wig{animation:note-wig .5s ease!important}
-@keyframes note-wig{20%{rotate:calc(var(--tilt) - 7deg)}45%{rotate:calc(var(--tilt) + 6deg)}70%{rotate:calc(var(--tilt) - 3deg)}100%{rotate:var(--tilt)}}
-.note-spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:10;animation:spark .7s ease-out forwards}
-@keyframes spark{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:var(--sx) var(--sy);scale:.3}}
-@media (prefers-reduced-motion:reduce){.park-hero.seen #idea-wall .fl,#idea-wall .fl.wig{animation:none!important}.park-hero:not(.seen) #idea-wall .fl{opacity:1}.note-spark{display:none}}
+@media (prefers-reduced-motion:reduce){.park-hero.seen #idea-wall .fl{animation:none!important}.park-hero:not(.seen) #idea-wall .fl{opacity:1}}
 </style>
 </head>
 <body>
@@ -1714,10 +1709,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
         <p class="park-lead">A pristine beach on a protected bay, with the best view of Houghton, and room for much more. Here are our ideas of what else the park would have alongside ideas sent in by people from the community.</p>
         <div class="ideas" id="ideas">
           <div class="cloud-legend"><span class="lg ours">Our ideas</span><span class="lg comm">From the community</span><span id="idea-count"></span></div>
-          <p class="note-hint"><span class="nh-d">Drag the notes around the map. </span>Tap one you like.</p>
+          <p class="note-hint nh-d">Drag the notes around the map.</p>
           <ul class="cloud" id="idea-wall"><li class="fl">Kayak and canoe rentals</li><li class="fl">Winter skating on the bay</li><li class="fl">Native plant and monarch refuge</li><li class="fl">Walking and biking trails</li><li class="fl">Fishing docks</li><li class="fl">Markets and festivals</li><li class="fl">Outdoor classrooms</li><li class="fl">Sports areas</li><li class="fl">Community statue garden</li></ul>
           <div class="add-wrap">
-            <button class="more-btn add-btn" type="button" id="add-btn" aria-expanded="false" aria-controls="add-more"><span>Pin your own idea on the map</span><i aria-hidden="true"></i></button>
+            <button class="more-btn add-btn" type="button" id="add-btn" aria-expanded="false" aria-controls="add-more"><span>Click to add your own</span><i aria-hidden="true"></i></button>
           </div>
           <div class="collapse" id="add-more"><div class="collapse-in">
             <p class="col" style="margin:1.2rem 0 0">This is your waterfront. Tell us what you'd want to see on it. Ideas show up here after a quick check. We ask for your email only to confirm you're a real person, and it is never shown or shared.</p>
@@ -2652,21 +2647,13 @@ if(wall&&hero&&panel){const wide=matchMedia('(min-width:821px)');let busy=false;
 <script>{const h=document.querySelector('.park-hero:not(.hist-hero)');if(h){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){h.classList.add('seen');io.disconnect()}},{threshold:.35});io.observe(h)}else h.classList.add('seen')}}</script>
 
 <script>{const wall=document.getElementById('idea-wall');if(wall){
-const key='qb-liked',still=matchMedia('(prefers-reduced-motion: reduce)').matches;let liked=[];try{liked=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
-const txt=f=>(f.firstChild&&f.firstChild.nodeType===3?f.firstChild.textContent:f.textContent).trim();
-const mark=()=>[...wall.querySelectorAll('.fl')].forEach((f,i)=>{f.style.setProperty('--k',i);f.classList.toggle('liked',liked.includes(txt(f)));f.setAttribute('tabindex','0');f.setAttribute('role','button');f.setAttribute('aria-pressed',f.classList.contains('liked'))});
-mark();new MutationObserver(mark).observe(wall,{childList:true});
-function burst(f){if(still)return;const host=document.body,r=f.getBoundingClientRect(),hr={left:-scrollX,top:-scrollY},cols=['#d2412f','#f0c98d','#5fd0b0','#cfe8f5','#f6dcef'];
- for(let i=0;i<10;i++){const s=document.createElement('span');s.className='note-spark';const a=Math.PI*2*i/10,d=36+Math.random()*26;s.style.left=(r.left-hr.left+r.width/2)+'px';s.style.top=(r.top-hr.top+r.height/2)+'px';s.style.background=cols[i%5];s.style.setProperty('--sx',Math.cos(a)*d+'px');s.style.setProperty('--sy',Math.sin(a)*d+'px');host.appendChild(s);setTimeout(()=>s.remove(),750)}}
-function toggle(f){const t=txt(f),on=!liked.includes(t);liked=on?[...liked,t]:liked.filter(x=>x!==t);try{localStorage.setItem(key,JSON.stringify(liked))}catch(e){}
- f.classList.toggle('liked',on);f.setAttribute('aria-pressed',on);f.classList.remove('wig');void f.offsetWidth;f.classList.add('wig');setTimeout(()=>f.classList.remove('wig'),520);if(on)burst(f)}
-wall.addEventListener('keydown',e=>{const f=e.target.closest('.fl');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(f)}});
+const mark=()=>[...wall.querySelectorAll('.fl')].forEach((f,i)=>f.style.setProperty('--k',i));wall.addEventListener('animationend',e=>{if(e.animationName==='note-drop'){e.target.classList.add('landed')}});mark();new MutationObserver(mark).observe(wall,{childList:true});
 let drag=null;
-wall.addEventListener('pointerdown',e=>{const f=e.target.closest('.fl');if(!f||e.button>0)return;drag={f,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,moved:false,scat:wall.classList.contains('scatter')};if(drag.scat){f.setPointerCapture(e.pointerId)}});
-wall.addEventListener('pointermove',e=>{if(!drag||!drag.scat)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+wall.addEventListener('pointerdown',e=>{const f=e.target.closest('.fl');if(!f||e.button>0||!wall.classList.contains('scatter'))return;drag={f,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,moved:false};f.setPointerCapture(e.pointerId)});
+wall.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;
  if(!drag.moved){drag.moved=true;drag.f.classList.add('lift')}const host=wall.getBoundingClientRect(),f=drag.f;
  f.style.left=Math.max(0,Math.min(host.width-f.offsetWidth,drag.l+dx))+'px';f.style.top=Math.max(0,Math.min(host.height-f.offsetHeight,drag.t+dy))+'px'});
-const end=e=>{if(!drag)return;const d=drag;drag=null;if(d.moved){d.f.classList.remove('lift');d.f.classList.remove('wig');void d.f.offsetWidth;d.f.classList.add('wig');setTimeout(()=>d.f.classList.remove('wig'),520)}else if(e.type==='pointerup')toggle(d.f)};
+const end=()=>{if(!drag)return;drag.f.classList.remove('lift');drag=null};
 wall.addEventListener('pointerup',end);wall.addEventListener('pointercancel',end);
 }}</script>
 </body>
