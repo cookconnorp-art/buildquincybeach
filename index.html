@@ -664,10 +664,10 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 .hD + section{border-top:0;padding-top:clamp(1.5rem,4vw,2.5rem)}
 
 /* plain hero, text at the bottom, flowing straight into the full-width 3D map */
-.hero.hS{min-height:clamp(420px,62vh,620px);background:#1a211e}
+.hero.hS{min-height:max(420px,calc(100svh - var(--navh,52px)));background:#1a211e}
 .hero.hS::after{background:linear-gradient(180deg,rgba(10,14,12,.12) 0%,rgba(10,14,12,.2) 40%,rgba(26,33,30,.85) 82%,#1a211e 100%)}
 .hero.hS > img{position:absolute;inset:0;width:100%;height:100%}
-.hS .copy{align-self:end;padding-top:0;padding-bottom:clamp(2rem,6vh,3.5rem)}
+.hS .copy{align-self:center;padding-top:2rem;padding-bottom:2rem}
 .hS + section#site-3d{border-top:0;padding-top:0}
 #site-3d .map3d-wrap{width:100vw;margin:0 0 0 calc(50% - 50vw);border:0;border-bottom:1px solid var(--line)}
 #site-3d .map3d{height:clamp(380px,72vh,760px)}
