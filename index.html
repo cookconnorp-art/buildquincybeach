@@ -22,7 +22,7 @@
 <meta name="twitter:image" content="https://quincybeach.org/quincy-beach-site/sharescreen.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&family=Libre+Franklin:wght@500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&family=Libre+Franklin:wght@500;600;700;800&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap">
 <style>
 /* Layout: one long scroll, full-bleed photo bands alternating with a 68ch reading column; the slag's own elements (Cu, Pb, As, Cd, Zn) appear as periodic-table tiles. */
 :root{
@@ -701,6 +701,42 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
 .cloud.scatter .fl{--c:#e08a4c}.cloud.scatter .fl.comm{--c:#5fd0b0;background:rgba(95,208,176,.16)}
 .cloud.scatter .fl small{color:#c9d3cf}
 .cloud.scatter .fl:hover{background:color-mix(in srgb,var(--c) 30%,transparent)}
+
+/* idea notes: hand-written paper notes pinned onto the park map */
+#idea-wall .fl{--tilt:0deg;font:700 1.3rem/1.1 "Caveat",cursive!important;color:#2a221b!important;background:var(--paper,#fde9a9)!important;border:0!important;border-radius:2px 2px 6px 3px!important;padding:.75rem .95rem .6rem!important;text-shadow:none!important;rotate:var(--tilt);
+  box-shadow:0 1px 1px rgba(0,0,0,.15),0 10px 18px -8px rgba(0,0,0,.55)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:rotate .35s cubic-bezier(.3,1.6,.5,1),scale .35s cubic-bezier(.3,1.6,.5,1),box-shadow .3s;cursor:default}
+#idea-wall .fl::before{content:"";position:absolute;left:50%;top:-6px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb3a6,#d2412f 60%,#8e2318);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+#idea-wall .fl:nth-child(5n+1){--paper:#fde9a9}#idea-wall .fl:nth-child(5n+2){--paper:#f9d2c4}#idea-wall .fl:nth-child(5n+3){--paper:#cfe8f5}#idea-wall .fl:nth-child(5n+4){--paper:#dcefc9}#idea-wall .fl:nth-child(5n+5){--paper:#f6dcef}
+#idea-wall .fl:nth-child(7n+1){--tilt:-4deg}#idea-wall .fl:nth-child(7n+2){--tilt:3deg}#idea-wall .fl:nth-child(7n+3){--tilt:-2deg}#idea-wall .fl:nth-child(7n+4){--tilt:5deg}#idea-wall .fl:nth-child(7n+5){--tilt:-6deg}#idea-wall .fl:nth-child(7n+6){--tilt:2deg}#idea-wall .fl:nth-child(7n){--tilt:-3deg}
+#idea-wall .fl.comm{--paper:#f4f1e6!important;background:repeating-linear-gradient(#f4f1e6 0 1.05rem,#c9dbe6 1.05rem 1.12rem) #f4f1e6!important;border-left:3px solid #e8a3a3!important}
+#idea-wall .fl.comm::before{background:radial-gradient(circle at 35% 35%,#a8f0dc,#1f9e7f 60%,#0f5c49)}
+#idea-wall .fl small{font:600 1rem/1.1 "Caveat",cursive!important;color:#7a5a3a!important;margin-top:.15rem}
+#idea-wall .fl:hover{rotate:0deg;scale:1.1;z-index:6;box-shadow:0 2px 2px rgba(0,0,0,.15),0 18px 28px -10px rgba(0,0,0,.6)!important;animation-play-state:paused}
+.park-panel .cloud-legend .lg.ours::before{background:#fde9a9;border-radius:2px}.park-panel .cloud-legend .lg.comm::before{background:repeating-linear-gradient(#f4f1e6 0 3px,#9fc2d6 3px 4px);border-radius:2px}
+.park-panel .cloud{gap:1.4rem 1.1rem;padding-top:1.4rem}
+.scrib{position:relative;white-space:nowrap;display:inline-block}
+.scrib::after{content:"";position:absolute;left:-6%;right:-6%;bottom:-.22em;height:.36em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 30' preserveAspectRatio='none'%3E%3Cpath d='M4 18 C40 8 90 6 196 12 M14 26 C70 16 120 15 186 20' fill='none' stroke='%23f0c98d' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat;background-size:100% 100%;clip-path:inset(0 100% 0 0);transition:clip-path .9s cubic-bezier(.6,0,.3,1) .3s}
+.park-hero.seen .scrib::after{clip-path:inset(0 0 0 0)}
+.park-hero.seen .scrib{animation:scrib-wob .6s ease 1.2s both}
+@keyframes scrib-wob{30%{rotate:-4deg}60%{rotate:3deg}100%{rotate:0deg}}
+@media (prefers-reduced-motion:reduce){.scrib::after{clip-path:none;transition:none}.park-hero.seen .scrib{animation:none}#idea-wall .fl{transition:none}}
+
+/* idea notes: drop in, drag around, tap to like */
+@media (max-width:820px){.nh-d{display:none}}
+.note-hint{margin:.6rem 0 0;font:600 1.15rem/1.2 "Caveat",cursive;color:#f0c98d}
+.park-hero:not(.seen) #idea-wall .fl{opacity:0}
+.park-hero.seen #idea-wall .fl{animation:note-drop .7s cubic-bezier(.3,1.5,.5,1) both,drift var(--d,8s) ease-in-out var(--dl,0s) infinite alternate;animation-delay:calc(var(--k,0) * 90ms),var(--dl,0s)}
+@keyframes note-drop{from{opacity:0;translate:0 -46px;scale:1.25}to{opacity:1;translate:0 0;scale:1}}
+#idea-wall .fl{user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.cloud.scatter .fl{cursor:grab;touch-action:none}
+#idea-wall .fl.lift{cursor:grabbing;rotate:0deg;scale:1.14;z-index:9;box-shadow:0 4px 4px rgba(0,0,0,.2),0 28px 36px -12px rgba(0,0,0,.65)!important;animation-play-state:paused!important;transition:scale .2s,rotate .2s}
+#idea-wall .fl.liked::after{content:"\2665";position:absolute;right:-9px;bottom:-9px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#d2412f;color:#fff;font:700 13px/1 Arial,sans-serif;box-shadow:0 2px 4px rgba(0,0,0,.4);animation:heart-pop .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes heart-pop{from{scale:0}to{scale:1}}
+#idea-wall .fl.wig{animation:note-wig .5s ease!important}
+@keyframes note-wig{20%{rotate:calc(var(--tilt) - 7deg)}45%{rotate:calc(var(--tilt) + 6deg)}70%{rotate:calc(var(--tilt) - 3deg)}100%{rotate:var(--tilt)}}
+.note-spark{position:absolute;width:8px;height:8px;border-radius:50%;pointer-events:none;z-index:10;animation:spark .7s ease-out forwards}
+@keyframes spark{from{opacity:1;translate:0 0;scale:1}to{opacity:0;translate:var(--sx) var(--sy);scale:.3}}
+@media (prefers-reduced-motion:reduce){.park-hero.seen #idea-wall .fl,#idea-wall .fl.wig{animation:none!important}.park-hero:not(.seen) #idea-wall .fl{opacity:1}.note-spark{display:none}}
 </style>
 </head>
 <body>
@@ -1674,13 +1710,14 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
     <div class="park-hero">
       <img class="park-bg" src="quincy-beach-site/aerial-concept.jpg" alt="Concept aerial of the Quincy site with two sand beaches, a park, paths and wildflowers along the Portage" loading="lazy">
       <div class="park-panel">
-        <h2>What would YOU want the park to hold?</h2>
+        <h2>What would <span class="scrib">YOU</span> want the park to hold?</h2>
         <p class="park-lead">A pristine beach on a protected bay, with the best view of Houghton, and room for much more. Here are our ideas of what else the park would have alongside ideas sent in by people from the community.</p>
         <div class="ideas" id="ideas">
           <div class="cloud-legend"><span class="lg ours">Our ideas</span><span class="lg comm">From the community</span><span id="idea-count"></span></div>
+          <p class="note-hint"><span class="nh-d">Drag the notes around the map. </span>Tap one you like.</p>
           <ul class="cloud" id="idea-wall"><li class="fl">Kayak and canoe rentals</li><li class="fl">Winter skating on the bay</li><li class="fl">Native plant and monarch refuge</li><li class="fl">Walking and biking trails</li><li class="fl">Fishing docks</li><li class="fl">Markets and festivals</li><li class="fl">Outdoor classrooms</li><li class="fl">Sports areas</li><li class="fl">Community statue garden</li></ul>
           <div class="add-wrap">
-            <button class="more-btn add-btn" type="button" id="add-btn" aria-expanded="false" aria-controls="add-more"><span>Want to add your own idea?</span><i aria-hidden="true"></i></button>
+            <button class="more-btn add-btn" type="button" id="add-btn" aria-expanded="false" aria-controls="add-more"><span>Pin your own idea on the map</span><i aria-hidden="true"></i></button>
           </div>
           <div class="collapse" id="add-more"><div class="collapse-in">
             <p class="col" style="margin:1.2rem 0 0">This is your waterfront. Tell us what you'd want to see on it. Ideas show up here after a quick check. We ask for your email only to confirm you're a real person, and it is never shown or shared.</p>
@@ -2611,5 +2648,26 @@ if(wall&&hero&&panel){const wide=matchMedia('(min-width:821px)');let busy=false;
  new ResizeObserver(later).observe(panel);addEventListener('resize',later);wide.addEventListener('change',later);
  new MutationObserver(later).observe(wall,{childList:true});
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);lay()}}</script>
+
+<script>{const h=document.querySelector('.park-hero:not(.hist-hero)');if(h){if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{if(es[0].isIntersecting){h.classList.add('seen');io.disconnect()}},{threshold:.35});io.observe(h)}else h.classList.add('seen')}}</script>
+
+<script>{const wall=document.getElementById('idea-wall');if(wall){
+const key='qb-liked',still=matchMedia('(prefers-reduced-motion: reduce)').matches;let liked=[];try{liked=JSON.parse(localStorage.getItem(key)||'[]')}catch(e){}
+const txt=f=>(f.firstChild&&f.firstChild.nodeType===3?f.firstChild.textContent:f.textContent).trim();
+const mark=()=>[...wall.querySelectorAll('.fl')].forEach((f,i)=>{f.style.setProperty('--k',i);f.classList.toggle('liked',liked.includes(txt(f)));f.setAttribute('tabindex','0');f.setAttribute('role','button');f.setAttribute('aria-pressed',f.classList.contains('liked'))});
+mark();new MutationObserver(mark).observe(wall,{childList:true});
+function burst(f){if(still)return;const host=document.body,r=f.getBoundingClientRect(),hr={left:-scrollX,top:-scrollY},cols=['#d2412f','#f0c98d','#5fd0b0','#cfe8f5','#f6dcef'];
+ for(let i=0;i<10;i++){const s=document.createElement('span');s.className='note-spark';const a=Math.PI*2*i/10,d=36+Math.random()*26;s.style.left=(r.left-hr.left+r.width/2)+'px';s.style.top=(r.top-hr.top+r.height/2)+'px';s.style.background=cols[i%5];s.style.setProperty('--sx',Math.cos(a)*d+'px');s.style.setProperty('--sy',Math.sin(a)*d+'px');host.appendChild(s);setTimeout(()=>s.remove(),750)}}
+function toggle(f){const t=txt(f),on=!liked.includes(t);liked=on?[...liked,t]:liked.filter(x=>x!==t);try{localStorage.setItem(key,JSON.stringify(liked))}catch(e){}
+ f.classList.toggle('liked',on);f.setAttribute('aria-pressed',on);f.classList.remove('wig');void f.offsetWidth;f.classList.add('wig');setTimeout(()=>f.classList.remove('wig'),520);if(on)burst(f)}
+wall.addEventListener('keydown',e=>{const f=e.target.closest('.fl');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(f)}});
+let drag=null;
+wall.addEventListener('pointerdown',e=>{const f=e.target.closest('.fl');if(!f||e.button>0)return;drag={f,x:e.clientX,y:e.clientY,l:f.offsetLeft,t:f.offsetTop,moved:false,scat:wall.classList.contains('scatter')};if(drag.scat){f.setPointerCapture(e.pointerId)}});
+wall.addEventListener('pointermove',e=>{if(!drag||!drag.scat)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!drag.moved&&Math.hypot(dx,dy)<5)return;
+ if(!drag.moved){drag.moved=true;drag.f.classList.add('lift')}const host=wall.getBoundingClientRect(),f=drag.f;
+ f.style.left=Math.max(0,Math.min(host.width-f.offsetWidth,drag.l+dx))+'px';f.style.top=Math.max(0,Math.min(host.height-f.offsetHeight,drag.t+dy))+'px'});
+const end=e=>{if(!drag)return;const d=drag;drag=null;if(d.moved){d.f.classList.remove('lift');d.f.classList.remove('wig');void d.f.offsetWidth;d.f.classList.add('wig');setTimeout(()=>d.f.classList.remove('wig'),520)}else if(e.type==='pointerup')toggle(d.f)};
+wall.addEventListener('pointerup',end);wall.addEventListener('pointercancel',end);
+}}</script>
 </body>
 </html>
