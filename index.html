@@ -1144,7 +1144,6 @@ footer{padding-block:2.5rem;border-top:1px solid var(--line);font-size:.88rem;co
       <div class="step" data-i="2"><div class="step-card">
         <p class="step-k"><span class="step-sym">Fe</span><span>Rust-orange streaks</span><span class="step-tag">Mostly harmless</span></p>
         <h3>Iron</h3><p>Iron oxidizes to orange rust, which explains the red streaks. Small amounts are part of a healthy diet, it is a common cause of water tasting metallic, and it is mostly viewed as nontoxic.</p></div></div>
-      <div class="step turn" data-i="2.5"><p class="turn-t">The rest of the rock is toxic.</p></div>
       <div class="step" data-i="3"><div class="step-card bad">
         <p class="step-k"><span class="step-sym">Cu</span><span>≈ 3-6% by weight</span><span class="step-tag">Toxic</span></p>
         <h3>Copper</h3><p>Copper oxidizes to bright green. It is toxic to plants and, in high amounts, harmful to people and fish. It was the lifeblood of the region and is what makes the slag worth money today.</p></div></div>
@@ -2656,5 +2655,14 @@ wall.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.
 const end=()=>{if(!drag)return;drag.f.classList.remove('lift');drag=null};
 wall.addEventListener('pointerup',end);wall.addEventListener('pointercancel',end);
 }}</script>
+
+<script>/* rock-tour: the first time the slag walkthrough scrolls into view, it flips quickly through every metal, then returns to the start */
+{const sc=document.getElementById('rock-scrolly'),track=document.getElementById('rock-track');
+if(sc&&track&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){
+ let stop=false,timer=0;const n=track.querySelectorAll('.step').length,to=i=>track.scrollTo({left:i*track.clientWidth,behavior:'smooth'});
+ ['pointerdown','keydown','wheel','touchstart'].forEach(ev=>sc.addEventListener(ev,()=>{stop=true;clearTimeout(timer)},{passive:true}));
+ const io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;io.disconnect();let i=0;
+  const tick=()=>{if(stop)return;i++;if(i<n){to(i);timer=setTimeout(tick,i===1?900:700)}else{timer=setTimeout(()=>{if(!stop)to(0)},1100)}};
+  timer=setTimeout(tick,700)},{threshold:.6});io.observe(sc)}}</script>
 </body>
 </html>
