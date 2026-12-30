@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explore Houghton and the slag fields</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../theme.css">
+<style>
+#c{cursor:grab}#c.drag{cursor:grabbing}body.design #c{cursor:crosshair}
+#load{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:9}#load i{display:block;height:100%;background:var(--sand);width:0;transition:width .3s}
+#ui{position:absolute;left:0;right:0;bottom:0;padding:70px 20px max(18px,env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(12,17,15,.72));display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none;z-index:4}
+#ui>*{pointer-events:auto}#card:not([hidden])~#ui #hint{visibility:hidden}#hint{font:600 .92rem/1.3 var(--display);text-align:center;text-shadow:0 1px 6px #000;pointer-events:none;max-width:60rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+#pins{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:2}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;padding:0;background:none;color:#fff;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.pin span{background:rgba(16,22,20,.84);padding:.55rem .75rem;border-radius:2px;white-space:nowrap;font:600 .86rem/1 var(--display)}.pin i{width:2px;height:26px;background:#fff;opacity:.75}
+.pin:hover span,.pin[aria-pressed=true] span{background:var(--sand);color:var(--slag)}
+#card{position:absolute;left:20px;top:20px;width:min(23rem,calc(100% - 40px));background:rgba(16,22,20,.93);padding:1.2rem 1.3rem 1.3rem;z-index:5}
+#card h2{font-size:1.45rem;margin:0 2.4rem .55rem 0}#card p{font-size:.95rem}#card .row{justify-content:flex-start;margin-top:1rem}
+#card #ck{font:600 .82rem/1.3 var(--display);color:var(--sand);margin:0 2.4rem .5rem 0;white-space:pre-wrap}#cf{margin:.9rem 0 0}#cf img{display:block;width:100%;height:auto;max-height:26vh;object-fit:cover}#cf figcaption{font-size:.78rem;line-height:1.35;color:var(--mute);margin-top:.35rem}
+.pin{white-space:pre}.pin.stop span{background:var(--sand);color:var(--slag)}
+#cg{display:flex;align-items:center;gap:.5rem;margin-top:.35rem;font:600 .82rem/1 var(--display)}#cg button{width:44px;height:36px;border:0;border-radius:2px;background:rgba(255,255,255,.12);color:#fff;font-size:1.3rem;line-height:1}#cg button:hover{background:var(--sand);color:var(--slag)}
+#x{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;font-size:1.4rem;font-weight:500;color:var(--mute)}#x:hover{color:#fff}
+#tray{width:min(62rem,100%);background:rgba(16,22,20,.93);padding:.7rem .8rem .8rem}
+#items{display:flex;gap:6px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--sand) transparent;padding-bottom:8px}
+#items button{flex:0 0 96px;border:2px solid transparent;background:rgba(255,255,255,.07);color:#fff;padding:4px 2px 8px;border-radius:2px;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 .78rem/1.1 var(--display)}#items canvas{width:88px;height:66px}#items button:hover{background:rgba(255,255,255,.15)}#items button[aria-pressed=true]{border-color:var(--sand);background:rgba(240,201,141,.16)}
+#tray .row{margin-top:.6rem}#tray .btn[disabled]{opacity:.4;pointer-events:none}
+@media(max-width:760px){#card{left:12px;right:12px;top:12px;width:auto;padding:.9rem 1rem 1rem}#ui{padding-inline:10px;gap:9px}#hint{font-size:.85rem}.pin span{font-size:.78rem;padding:.45rem .55rem}.seg button{padding:0 .62rem}#items button{flex-basis:80px}#items canvas{width:72px;height:54px}#tray .btn{padding-inline:.8rem}}
+#hud{position:absolute;right:20px;top:20px;z-index:4;color:#fff;font:600 1rem/1 var(--display);text-shadow:0 1px 8px #000}#hud b{font-size:3rem;font-weight:800;font-variant-numeric:tabular-nums}
+#alt{margin:.5rem 0 0;text-align:right}.tb[hidden]{display:none!important}.tb{display:none;touch-action:none;user-select:none;-webkit-user-select:none}@media(pointer:coarse){.tb{display:inline-flex;align-items:center;justify-content:center}#ride .btn{padding-inline:1rem}}
+#map{position:absolute;inset:0;z-index:8;background:rgba(10,15,13,.78);display:flex;align-items:center;justify-content:center;padding:20px}#map[hidden]{display:none}#mb{position:relative;width:min(84rem,100%);max-height:100%;overflow:auto;background:#16201d;padding:1.2rem 1.3rem 1.3rem}#mb h2{font-size:1.5rem;margin:0 3rem .8rem 0}#mx{position:absolute;right:6px;top:6px;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.6rem}#mv{overflow-x:auto;background:#cfe0e4}#mv svg{display:block;width:100%;height:auto;cursor:pointer}#mb p{margin:.9rem 0 0;font-size:.98rem;max-width:70ch}
+@media(max-width:760px){#mv svg{min-width:1250px}#map{padding:8px}#mb{padding:.9rem}#hud b{font-size:2.2rem}}
+@media(max-width:760px){#cf img{max-height:15vh}#card p{font-size:.9rem;line-height:1.45}}
+@media(max-width:760px){#cg button{height:32px}}
+@media(max-height:560px){#hint,#cf{display:none!important}}
+</style></head><body>
+<div class="stage"><canvas id="c" tabindex="0" role="img" aria-label="3D model of Houghton, the Portage and the Quincy slag fields. Use the buttons to switch views; arrow keys move you."></canvas>
+<div id="pins"></div>
+<div id="card" hidden aria-live="polite"><button id="x" aria-label="Close this note">×</button><p id="ck" hidden></p><h2 id="ch"></h2><p id="cp"></p><figure id="cf" hidden><img alt=""><figcaption></figcaption><div id="cg" hidden><button id="cb" aria-label="Previous picture">‹</button><span id="cn"></span><button id="cq" aria-label="Next picture">›</button></div></figure><div class="row" id="cr"></div></div>
+<div id="ui" hidden><p id="hint"></p>
+<div id="tray" hidden><div id="items" role="group" aria-label="Things to place"></div><div class="row"><button class="btn" id="d-size" hidden>Brush: medium</button><button class="btn" id="d-turn" hidden>Turn it</button><button class="btn" id="d-del" hidden>Remove it</button><button class="btn" id="d-undo">Undo</button><button class="btn" id="d-clear">Clear all</button><button class="btn main" id="d-done">Done</button></div></div>
+<button class="btn main" id="found" hidden>Ride it</button>
+<div id="ride" class="row" hidden><button class="btn tb" id="r-l" aria-label="Steer left">◀</button><button class="btn tb" id="r-r" aria-label="Steer right">▶</button><button class="btn tb" id="r-b">Brake</button><button class="btn tb main" id="r-g">Gas</button><button class="btn tb" id="r-j">Jump</button><button class="btn tb" id="r-d" hidden>Down</button><button class="btn" id="r-off">Get off</button></div>
+<div class="row"><div class="seg" id="which" role="group" aria-label="Which shoreline"><button data-m="0">Today</button><button data-m="1">With the beach</button></div><div class="seg" id="how" role="group" aria-label="How to look around"><button data-v="sky">From the sky</button><button data-v="ground">On the ground</button></div><button class="btn" id="photos" aria-pressed="false" hidden>Hide the pictures</button><button class="btn main" id="design">Design the park</button></div></div>
+<div id="hud" hidden><b>0</b> mph<p id="alt" hidden></p></div>
+<div id="map" hidden role="dialog" aria-label="Trail map"><div id="mb"><h2>The waterfront trail</h2><button id="mx" aria-label="Close the map">×</button><div id="mv" tabindex="0"></div><p>The red line is State Trail 3, on the old railroad grade. Here it runs 1.3 miles, from the lift bridge past the smelter and the slag fields to Ripley, and it goes on toward Dollar Bay. Snowmobiles and off-road vehicles use it too. Press the red line to stand there.</p></div></div>
+<div id="load"><i></i></div></div>
+<script src="../common.js"></script>
+<script type="module" src="site.js"></script>
+</body></html>
