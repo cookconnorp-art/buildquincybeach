@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One in a million</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../theme.css">
+<style>
+#c{cursor:grab}#c:active{cursor:grabbing}
+#go{position:absolute;left:50%;translate:-50% 0;bottom:calc(94px + env(safe-area-inset-bottom));display:flex;gap:8px}#go .btn{min-height:50px;font-size:1.02rem;padding:0 1.5rem}
+.say{position:absolute;left:20px;top:20px;width:min(27rem,calc(100% - 40px));background:rgba(16,22,20,.94);padding:1.2rem 1.35rem 1.3rem}.say h1{font-size:1.6rem;margin-bottom:.5rem}.say p{font-size:.98rem;min-height:6.2em}
+#ms{position:absolute;left:0;right:0;bottom:0;display:flex;background:var(--slag);padding-bottom:env(safe-area-inset-bottom)}
+#ms button{flex:1;border:0;border-right:1px solid rgba(255,255,255,.14);background:none;min-height:74px;text-align:left;padding:0 1.2rem;font-size:1.1rem;font-weight:800}#ms small{display:block;font:500 .86rem/1.2 var(--display);margin-top:.4rem;color:var(--mute)}
+#ms button:hover{background:#24312c}#ms button[aria-pressed=true]{background:var(--sand);color:var(--slag)}#ms [aria-pressed=true] small{color:var(--slag)}
+.src{position:absolute;right:16px;bottom:calc(86px + env(safe-area-inset-bottom));max-width:min(20rem,24vw);font-size:.76rem;line-height:1.4;color:#16201d;background:rgba(238,242,240,.88);padding:.5rem .7rem}
+@media(max-width:760px){.say{left:12px;right:12px;top:12px;width:auto;padding:.95rem 1rem}.say h1{font-size:1.3rem}.say p{font-size:.88rem}#ms button{flex:1 1 20%;padding:0 .5rem;font-size:.86rem;min-height:62px}#ms small{font-size:.74rem}.src{left:12px;right:12px;bottom:calc(66px + env(safe-area-inset-bottom));max-width:none;font-size:.68rem}#go{bottom:calc(132px + env(safe-area-inset-bottom));width:calc(100% - 24px);justify-content:center}}
+</style></head><body><div class="stage"><canvas id="c" role="img" aria-label="A glass of water made of one million blue dots, with a few red dots of metal hidden among them"></canvas>
+<div class="say"><h1>One in a million</h1><p id="say" aria-live="polite"></p></div>
+<p class="src">These are EPA drinking water limits or action levels, not measurements of the Portage. One milligram per liter is about one part per million by weight.</p>
+<div id="go"><button class="btn main" id="zi">Zoom in slowly</button><button class="btn" id="zo" hidden>Back to the glass</button></div>
+<div id="ms" role="group" aria-label="Pick a metal"></div></div>
+<script src="../common.js"></script><script src="water.js"></script></body></html>

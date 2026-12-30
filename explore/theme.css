@@ -1,0 +1,22 @@
+/* Shared look for everything that opens from the site: same fonts and colors as the main page. */
+@import url("https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap");
+:root{--slag:#16201d;--slag2:#1a211e;--mist:#eef2f0;--sand:#f0c98d;--copper:#a8551f;--verdigris:#22735f;--mute:#b9c4bf;--display:"Libre Franklin","Helvetica Neue",Arial,sans-serif;--body:"Libre Baskerville",Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--slag2);color:var(--mist);font:400 1rem/1.55 var(--body);overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:var(--display);font-weight:800;line-height:1.1;letter-spacing:-.015em;margin:0;text-wrap:balance}
+p{margin:0}a{color:var(--sand)}
+canvas{display:block;touch-action:none}
+button{font:600 .92rem/1 var(--display);color:inherit;cursor:pointer;-webkit-user-select:none;user-select:none}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px}
+[hidden]{display:none!important}
+.stage{position:fixed;inset:0;overflow:hidden}
+.stage>canvas{position:absolute;inset:0;width:100%;height:100%}
+.btn{border:1px solid rgba(255,255,255,.45);background:rgba(16,22,20,.72);color:#fff;border-radius:2px;padding:0 1.1rem;min-height:44px;white-space:nowrap}
+.btn:hover{border-color:#fff;background:rgba(16,22,20,.92)}
+.btn.main{background:var(--sand);border-color:var(--sand);color:var(--slag)}.btn.main:hover{background:#f7dbae;border-color:#f7dbae}
+.btn:disabled{opacity:.45;cursor:default}
+.seg{display:flex;background:rgba(16,22,20,.8);border:1px solid rgba(255,255,255,.28);border-radius:2px;padding:3px}
+.seg button{border:0;background:none;color:#dfe6e2;min-height:40px;padding:0 1rem;border-radius:1px;white-space:nowrap}
+.seg button:hover{color:#fff}.seg button[aria-pressed=true]{background:var(--sand);color:var(--slag)}
+.small{font-size:.85rem;line-height:1.45;color:var(--mute)}
+@media(max-width:760px){button{font-size:.86rem}.btn{padding:0 .85rem}.seg button{padding:0 .7rem}}

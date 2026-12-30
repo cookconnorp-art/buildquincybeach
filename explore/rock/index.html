@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go inside the slag</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="../theme.css">
+<style>
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(12,17,15,.86),rgba(12,17,15,.5) 26%,transparent 46%)}
+#c{cursor:zoom-in}
+#tx{position:absolute;left:max(24px,4vw);top:50%;translate:0 -54%;width:min(24rem,34vw);pointer-events:none}
+#tx h1{font-size:clamp(1.9rem,3.3vw,3rem);margin-bottom:.8rem}#tx p{font-size:1.05rem;line-height:1.6}#tx .k{font:600 .95rem/1.3 var(--display);color:var(--sand);margin-bottom:.8rem}#tx .bad{color:#ffab8f}
+#tx.hit{width:min(30rem,40vw)}#tx.hit h1{font-size:clamp(2.6rem,5.4vw,5rem);line-height:.98;letter-spacing:-.03em;color:#ff6a45}#tx.hit.ok h1{color:var(--sand);font-size:clamp(2.2rem,4vw,3.6rem)}#tx.hit .k{font-size:1.1rem;color:#fff;margin-bottom:1rem}#tx.hit .tag{display:inline-block;background:#d2341f;color:#fff;font:800 1rem/1 var(--display);padding:.5rem .7rem;margin-bottom:.9rem}#tx.hit.ok .tag{background:var(--verdigris)}
+@media(prefers-reduced-motion:no-preference){#tx.hit>*{animation:slam .38s cubic-bezier(.2,1.5,.4,1) both}#tx.hit h1{animation-delay:.05s}#tx.hit .k,#tx.hit p:last-child{animation:none}@keyframes slam{from{opacity:0;transform:scale(1.18)}}}
+#red{position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 14vmin 3vmin #d2341f;opacity:0}
+#dim{position:absolute;right:max(24px,3vw);bottom:104px;width:min(260px,24vw);text-align:right;font:700 1.05rem/1 var(--display);pointer-events:none;text-shadow:0 1px 6px #000}#dim i{display:block;height:9px;border:2px solid #fff;border-top:0;margin-top:9px}
+#nav{position:absolute;left:max(24px,4vw);right:max(24px,3vw);bottom:max(26px,env(safe-area-inset-bottom));display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#at button{position:absolute;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;background:none;color:#16201d;font:800 1.35rem/1 var(--display)}
+#at small{display:block;font:700 .86rem/1 var(--display);margin-top:3px;letter-spacing:0;color:#fff;text-shadow:0 0 3px #0a1210,0 0 5px #0a1210,0 1px 2px #0a1210}
+#at button[aria-pressed=true]{box-shadow:0 0 0 3px #16201d,0 0 0 7px var(--sand)}#at button:hover{box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+@media(max-width:760px){.shade{background:linear-gradient(0deg,rgba(12,17,15,.94) 30%,rgba(12,17,15,.55) 48%,transparent 60%)}#tx{left:18px;right:18px;top:auto;bottom:calc(132px + env(safe-area-inset-bottom));translate:none;width:auto;min-height:12.5rem}#tx.hit{width:auto}#tx.hit h1{font-size:2.35rem}#tx.hit.ok h1{font-size:2rem}#tx.hit .k{font-size:.98rem;margin-bottom:.5rem}#tx.hit .tag{font-size:.85rem;padding:.4rem .55rem;margin-bottom:.6rem}#tx h1{font-size:1.6rem;margin-bottom:.5rem}#tx p{font-size:.95rem;line-height:1.5}#tx .k{margin-bottom:.4rem}#dim{top:16px;right:18px;bottom:auto;width:130px;font-size:.92rem;white-space:nowrap}#dim span{float:right}#dim i{clear:both}#nav{left:12px;right:12px;gap:8px}#nav .seg{order:2;width:100%}#nav .seg button{flex:1;padding:0}#nav .btn{flex:1}#at button{width:54px;height:54px;margin:-27px 0 0 -27px;font-size:1.05rem}#at small{font-size:.74rem;margin-top:1px}}
+</style></head><body><div class="stage"><canvas id="c" role="img" aria-label="A zoom from the slag pile down to the atoms inside one piece"></canvas><div class="shade"></div><div id="at"></div>
+<div id="red"></div><div id="tx" aria-live="polite"></div><div id="dim" aria-hidden="true"><span></span><i></i></div>
+<div id="nav"><button class="btn main" id="in">Go deeper</button><button class="btn" id="out">Back out</button><div class="seg" id="lv" role="group" aria-label="How close"></div></div></div>
+<script src="../common.js"></script><script src="elements.js"></script><script src="harm.js"></script><script src="rock.js"></script></body></html>
